@@ -1,0 +1,10 @@
+{
+  "name": "pocket-survivors-mobile",
+  "version": "0.1.0",
+  "description": "2D Mobile Survival Wave Arena PWA (Vampire Survivors style) built from the Pocket Monsters base",
+  "type": "module",
+  "scripts": {
+    "dev": "node ./serve.ts",
+    "test": "node --test ./tests/survival.test.ts"
+  }
+}

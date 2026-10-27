@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#6d28d9" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>Pocket Survivors Mobile</title>
+  </head>
+  <body>
+    <main class="handheld-shell">
+      <header class="top-bar">
+        <span class="brand">⚔️ POCKET SURVIVORS</span>
+        <div class="top-actions">
+          <a class="tiny-btn" href="../../../index.html" style="text-decoration:none;">🕹️ Arcade</a>
+          <button class="tiny-btn" id="btn-mute">🔊 SFX On</button>
+          <button class="tiny-btn" id="btn-reset">↺ Restart</button>
+        </div>
+      </header>
+
+      <section class="screen-bezel">
+        <div class="hud-row">
+          <span id="hud-party">Wave 1 | Lv.1 (0/25 XP)</span>
+          <span id="hud-items">HP 100/100 | Kills:0 | $0</span>
+        </div>
+        <canvas id="game-canvas" width="320" height="240"></canvas>
+      </section>
+
+      <section id="context-panel" aria-live="polite"></section>
+
+      <section class="controls-deck" aria-label="Touch Controller">
+        <div class="dpad">
+          <button class="dpad-btn dpad-up" id="btn-up" aria-label="Move Up">▲</button>
+          <button class="dpad-btn dpad-left" id="btn-left" aria-label="Move Left">◀</button>
+          <button class="dpad-btn dpad-right" id="btn-right" aria-label="Move Right">▶</button>
+          <button class="dpad-btn dpad-down" id="btn-down" aria-label="Move Down">▼</button>
+        </div>
+
+        <div class="ab-cluster">
+          <button class="round-btn btn-b" id="btn-b" aria-label="Retry">B</button>
+          <button class="round-btn btn-a" id="btn-a" aria-label="Dash or Select">A</button>
+        </div>
+      </section>
+
+      <footer class="hint-footer">
+        Auto-Firing Arena! Move: D-Pad / WASD • Dash: A / Space • Pick Upgrades on Level-Up
+      </footer>
+    </main>
+
+    <script src="./main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "pocket-arcade-mobile",
+  "version": "1.0.0",
+  "description": "Unified 2D Mobile Handheld PWA Game Engine & Arcade Monorepo (Pocket Monsters RPG + Pocket Survivors Arena)",
+  "type": "module",
+  "scripts": {
+    "dev": "node ./serve.ts",
+    "test": "node --test ./games/pocket-monsters/tests/engine.test.ts ./games/pocket-survivors/tests/survival.test.ts"
+  }
+}
