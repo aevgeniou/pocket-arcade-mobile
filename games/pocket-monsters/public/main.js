@@ -1,8 +1,135 @@
-// Auto-generated bundle for Pocket Monsters Mobile PWA (v2 with Evolutions, Status Effects, Shop & Gym Leader)
+// Built by scripts/build.ts; edit src/ instead
 (function () {
 "use strict";
 
-const MOVES = {
+// --- src/core/types.ts ---
+                                                                             
+
+                                                         
+
+                                                          
+
+                      
+           
+                
+          
+           
+          
+              
+              
+              
+                
+           
+
+                       
+                      
+                        
+                             
+                         
+                                     
+                         
+                             
+                                                                      
+                           
+                                
+                                          
+    
+                                                   
+ 
+
+                                 
+                      
+                        
+                             
+                          
+                              
+                               
+                             
+                                                             
+                         
+                               
+                                  
+                                
+                              
+ 
+
+                                  
+                       
+                             
+                        
+                             
+                         
+                      
+                         
+                             
+                          
+                           
+                         
+                             
+                         
+                               
+                                  
+                                        
+ 
+
+                           
+                     
+                     
+ 
+
+                          
+                     
+                     
+                        
+ 
+
+                           
+                         
+                          
+                                                   
+                                     
+ 
+
+                         
+          
+                 
+                  
+               
+             
+            
+            
+           
+
+                              
+                                        
+                                    
+                              
+                                  
+                             
+                                                               
+                                 
+                                
+ 
+
+                            
+                                                              
+                               
+                                
+                             
+                                             
+                                                                              
+                                
+                           
+                        
+                          
+                                         
+                                      
+                               
+ 
+
+
+// --- src/core/monsters.ts ---
+const MOVES                       = {
   tackle: {
     id: 'tackle',
     name: 'Tackle',
@@ -125,8 +252,7 @@ const MOVES = {
     statusEffect: { type: 'paralyze', chance: 0.4 },
   },
 };
-
-const MONSTER_DEX = {
+const MONSTER_DEX                                 = {
   embercub: {
     id: 'embercub',
     name: 'Embercub',
@@ -140,7 +266,7 @@ const MONSTER_DEX = {
     accentColor: '#fde047',
     evolveLevel: 7,
     evolvesTo: 'pyroclaw',
-    moves: [MOVES.tackle, MOVES.ember_burst, MOVES.flame_wheel, MOVES.quick_strike],
+    moves: [MOVES.tackle , MOVES.ember_burst , MOVES.flame_wheel , MOVES.quick_strike ],
   },
   pyroclaw: {
     id: 'pyroclaw',
@@ -153,7 +279,7 @@ const MONSTER_DEX = {
     catchRate: 0.25,
     color: '#dc2626',
     accentColor: '#facc15',
-    moves: [MOVES.ember_burst, MOVES.flame_wheel, MOVES.inferno_blast, MOVES.quick_strike],
+    moves: [MOVES.ember_burst , MOVES.flame_wheel , MOVES.inferno_blast , MOVES.quick_strike ],
   },
   aquafin: {
     id: 'aquafin',
@@ -168,7 +294,7 @@ const MONSTER_DEX = {
     accentColor: '#e0f2fe',
     evolveLevel: 7,
     evolvesTo: 'hydroray',
-    moves: [MOVES.tackle, MOVES.aqua_jet, MOVES.tidal_pulse, MOVES.quick_strike],
+    moves: [MOVES.tackle , MOVES.aqua_jet , MOVES.tidal_pulse , MOVES.quick_strike ],
   },
   hydroray: {
     id: 'hydroray',
@@ -181,7 +307,7 @@ const MONSTER_DEX = {
     catchRate: 0.25,
     color: '#0284c7',
     accentColor: '#bae6fd',
-    moves: [MOVES.aqua_jet, MOVES.tidal_pulse, MOVES.hydro_cannon, MOVES.quick_strike],
+    moves: [MOVES.aqua_jet , MOVES.tidal_pulse , MOVES.hydro_cannon , MOVES.quick_strike ],
   },
   leafsprout: {
     id: 'leafsprout',
@@ -196,7 +322,7 @@ const MONSTER_DEX = {
     accentColor: '#fef08a',
     evolveLevel: 7,
     evolvesTo: 'floravine',
-    moves: [MOVES.vine_lash, MOVES.mega_drain, MOVES.toxic_spore, MOVES.razor_leaf],
+    moves: [MOVES.vine_lash , MOVES.mega_drain , MOVES.toxic_spore , MOVES.razor_leaf ],
   },
   floravine: {
     id: 'floravine',
@@ -209,7 +335,7 @@ const MONSTER_DEX = {
     catchRate: 0.25,
     color: '#16a34a',
     accentColor: '#fde047',
-    moves: [MOVES.mega_drain, MOVES.razor_leaf, MOVES.toxic_spore, MOVES.quick_strike],
+    moves: [MOVES.mega_drain , MOVES.razor_leaf , MOVES.toxic_spore , MOVES.quick_strike ],
   },
   voltmouse: {
     id: 'voltmouse',
@@ -223,12 +349,12 @@ const MONSTER_DEX = {
     color: '#facc15',
     accentColor: '#ef4444',
     evolveLevel: 7,
-    evolvesTo: 'raijolt',
-    moves: [MOVES.quick_strike, MOVES.thunder_spark, MOVES.volt_bolt, MOVES.tackle],
+    evolvesTo: 'stormtail',
+    moves: [MOVES.quick_strike , MOVES.thunder_spark , MOVES.volt_bolt , MOVES.tackle ],
   },
-  raijolt: {
-    id: 'raijolt',
-    name: 'Raijolt',
+  stormtail: {
+    id: 'stormtail',
+    name: 'Stormtail',
     type: 'Electric',
     baseHp: 64,
     baseAttack: 82,
@@ -237,7 +363,7 @@ const MONSTER_DEX = {
     catchRate: 0.25,
     color: '#eab308',
     accentColor: '#dc2626',
-    moves: [MOVES.quick_strike, MOVES.thunder_spark, MOVES.volt_bolt, MOVES.flame_wheel],
+    moves: [MOVES.quick_strike , MOVES.thunder_spark , MOVES.volt_bolt , MOVES.flame_wheel ],
   },
   pebblet: {
     id: 'pebblet',
@@ -250,28 +376,26 @@ const MONSTER_DEX = {
     catchRate: 0.7,
     color: '#a8a29e',
     accentColor: '#d6d3d1',
-    moves: [MOVES.tackle, MOVES.quick_strike, MOVES.ember_burst, MOVES.vine_lash],
+    moves: [MOVES.tackle , MOVES.quick_strike , MOVES.ember_burst , MOVES.vine_lash ],
   },
 };
 
-const TYPE_CHART = {
+const TYPE_CHART                                                            = {
   Fire: { Grass: 1.5, Water: 0.6, Fire: 0.6 },
   Water: { Fire: 1.5, Grass: 0.6, Water: 0.6 },
   Grass: { Water: 1.5, Fire: 0.6, Grass: 0.6 },
   Electric: { Water: 1.5, Grass: 0.6, Electric: 0.6 },
   Normal: {},
 };
-
-function getTypeMultiplier(attackType, defenderType) {
+function getTypeMultiplier(attackType             , defenderType             )         {
   return TYPE_CHART[attackType]?.[defenderType] ?? 1.0;
 }
-
 function createMonster(
-  speciesId,
-  level,
+  speciesId        ,
+  level        ,
   uid = `${speciesId}-${Date.now()}-${Math.floor(Math.random() * 1000)}`
-) {
-  const species = MONSTER_DEX[speciesId] ?? MONSTER_DEX.embercub;
+)                  {
+  const species = MONSTER_DEX[speciesId] ?? MONSTER_DEX.embercub ;
   const maxHp = Math.floor(14 + (species.baseHp * level) / 18);
   const attack = Math.floor(6 + (species.baseAttack * level) / 22);
   const defense = Math.floor(6 + (species.baseDefense * level) / 22);
@@ -296,16 +420,26 @@ function createMonster(
     status: null,
   };
 }
-
-function healMonster(monster) {
+function healMonster(monster                 )                  {
   return {
     ...monster,
     currentHp: monster.maxHp,
     status: null,
   };
 }
+function awardXp(monster                 , xpGain        )   
+                                    
+                              
+                                
+  {
+  // One big win can be worth several levels.
+  if (monster.xp + xpGain >= monster.level * 25 + (monster.level + 1) * 25) {
+    const first = awardXp({ ...monster, xp: 0 }, monster.level * 25);
+    const rest = awardXp(first.monster, monster.xp + xpGain - monster.level * 25);
+    const evolvedFrom = first.evolvedFrom ?? rest.evolvedFrom;
+    return { monster: rest.monster, leveledUp: true, ...(evolvedFrom ? { evolvedFrom } : {}) };
+  }
 
-function awardXp(monster, xpGain) {
   const xpNeeded = monster.level * 25;
   const totalXp = monster.xp + xpGain;
 
@@ -317,7 +451,7 @@ function awardXp(monster, xpGain) {
       newLevel >= currentSpecies.evolveLevel &&
       currentSpecies.evolvesTo !== undefined;
 
-    const targetSpeciesId = shouldEvolve ? currentSpecies.evolvesTo : monster.speciesId;
+    const targetSpeciesId = shouldEvolve ? currentSpecies .evolvesTo  : monster.speciesId;
     const upgraded = createMonster(targetSpeciesId, newLevel, monster.uid);
     const hpDiff = Math.max(2, upgraded.maxHp - monster.maxHp);
 
@@ -342,7 +476,13 @@ function awardXp(monster, xpGain) {
   };
 }
 
-const RAW_MAP_ROWS = [
+
+// --- src/core/map.ts ---
+
+// Legend:
+// T = tree (solid), B = building (solid), W = water (solid), L = gym_leader (solid)
+// . = grass, P = path, G = tall_grass (encounters), H = heal_pad, M = mart_pad, S = sign (solid)
+const RAW_MAP_ROWS                    = [
   'TTTTTTTTTTTTTTTT',
   'T..BBB..BBB....T',
   'T..BBB..BBB....T',
@@ -361,7 +501,7 @@ const RAW_MAP_ROWS = [
   'TTTTTTTTTTTTTTTT',
 ];
 
-const CHAR_TO_TILE = {
+const CHAR_TO_TILE                           = {
   T: 'tree',
   B: 'building',
   W: 'water',
@@ -373,8 +513,7 @@ const CHAR_TO_TILE = {
   L: 'gym_leader',
   S: 'sign',
 };
-
-const DEFAULT_MAP = {
+const DEFAULT_MAP           = {
   width: 16,
   height: 16,
   tiles: RAW_MAP_ROWS.map((row) =>
@@ -384,7 +523,7 @@ const DEFAULT_MAP = {
     {
       x: 8,
       y: 5,
-      text: 'SUNLEAF TOWN: Pink Pad = Free Heal | Blue Pad (East) = Monster Mart | Gym Leader Blaze (West)!',
+      text: 'SUNLEAF TOWN: Pink Pad = Free Heal | Blue Pad (East) = Monster Mart | Arena Champion Blaze (West)!',
     },
     {
       x: 3,
@@ -394,12 +533,11 @@ const DEFAULT_MAP = {
     {
       x: 13,
       y: 8,
-      text: 'TRAINER TIP: Defeat wild monsters to earn Gold ($) and challenge Gym Leader Blaze!',
+      text: 'TRAINER TIP: Defeat wild monsters to earn Gold ($) and challenge Arena Champion Blaze!',
     },
   ],
 };
-
-function createInitialGameState() {
+function createInitialGameState()            {
   return {
     mode: 'overworld',
     playerPos: { x: 7, y: 6 },
@@ -409,6 +547,7 @@ function createInitialGameState() {
       createMonster('embercub', 5, 'starter-embercub'),
       createMonster('aquafin', 5, 'starter-aquafin'),
     ],
+    box: [],
     monsterBalls: 10,
     potions: 5,
     gold: 150,
@@ -419,7 +558,42 @@ function createInitialGameState() {
   };
 }
 
-function getNextPosition(pos, dir) {
+// Fills in what older saves lack and carries over renamed monsters.
+function migrateSave(state           )            {
+  const rename = (m                 )                  =>
+    m.speciesId === 'raijolt' ? { ...m, speciesId: 'stormtail', name: 'Stormtail' } : m;
+  return {
+    ...state,
+    party: state.party.map(rename),
+    box: (state.box ?? []).map(rename),
+    battle: state.battle && {
+      ...state.battle,
+      wildMonster: rename(state.battle.wildMonster),
+      ...(state.battle.isGymBattle ? { trainerName: 'Arena Champion Blaze' } : {}),
+    },
+  };
+}
+
+// Trades a boxed monster for a party member, or just adds it while there is room.
+function takeFromBox(state           , boxIndex        , partyIndex        )            {
+  const incoming = state.box[boxIndex];
+  if (state.mode !== 'overworld' || !incoming) return state;
+  if (state.party.length < 6) {
+    return {
+      ...state,
+      party: [...state.party, incoming],
+      box: state.box.filter((_, i) => i !== boxIndex),
+    };
+  }
+  const outgoing = state.party[partyIndex];
+  if (!outgoing) return state;
+  return {
+    ...state,
+    party: state.party.map((m, i) => (i === partyIndex ? incoming : m)),
+    box: state.box.map((m, i) => (i === boxIndex ? outgoing : m)),
+  };
+}
+function getNextPosition(pos          , dir           )           {
   switch (dir) {
     case 'up':
       return { x: pos.x, y: pos.y - 1 };
@@ -431,15 +605,13 @@ function getNextPosition(pos, dir) {
       return { x: pos.x + 1, y: pos.y };
   }
 }
-
-function getTileAt(map, pos) {
+function getTileAt(map          , pos          )                  {
   if (pos.x < 0 || pos.y < 0 || pos.x >= map.width || pos.y >= map.height) {
     return null;
   }
   return map.tiles[pos.y]?.[pos.x] ?? null;
 }
-
-function isWalkable(map, pos) {
+function isWalkable(map          , pos          )          {
   const tile = getTileAt(map, pos);
   if (!tile) return false;
   return (
@@ -451,9 +623,13 @@ function isWalkable(map, pos) {
   );
 }
 
-const WILD_POOL = ['leafsprout', 'voltmouse', 'aquafin', 'pebblet', 'embercub'];
-
-function movePlayer(state, map, dir, rng = Math.random) {
+const WILD_POOL = ['leafsprout', 'voltmouse', 'aquafin', 'pebblet', 'embercub']         ;
+function movePlayer(
+  state           ,
+  map          ,
+  dir           ,
+  rng               = Math.random
+)            {
   if (state.mode !== 'overworld') {
     return state;
   }
@@ -470,6 +646,7 @@ function movePlayer(state, map, dir, rng = Math.random) {
   const tile = getTileAt(map, targetPos);
   const nextStepCount = state.stepCount + 1;
 
+  // Check Heal Pad
   if (tile === 'heal_pad') {
     const healedParty = state.party.map(healMonster);
     return {
@@ -479,10 +656,12 @@ function movePlayer(state, map, dir, rng = Math.random) {
       playerDir: dir,
       stepCount: nextStepCount,
       party: healedParty,
+      box: state.box.map(healMonster),
       activeDialogue: 'Your party was fully healed and cured of all status effects!',
     };
   }
 
+  // Check Monster Mart Pad
   if (tile === 'mart_pad') {
     return {
       ...state,
@@ -494,10 +673,11 @@ function movePlayer(state, map, dir, rng = Math.random) {
     };
   }
 
+  // Check Tall Grass Wild Encounter (24% chance per step)
   if (tile === 'tall_grass' && rng() < 0.24) {
     const speciesIndex = Math.floor(rng() * WILD_POOL.length) % WILD_POOL.length;
     const speciesId = WILD_POOL[speciesIndex] ?? 'pebblet';
-    const wildLevel = 3 + (Math.floor(rng() * 4) % 4);
+    const wildLevel = 3 + (Math.floor(rng() * 4) % 4); // Lv 3-6
     const wildMonster = createMonster(speciesId, wildLevel);
     const firstHealthyIndex = Math.max(
       0,
@@ -529,8 +709,7 @@ function movePlayer(state, map, dir, rng = Math.random) {
     activeDialogue: null,
   };
 }
-
-function interactAhead(state, map) {
+function interactAhead(state           , map          )            {
   if (state.mode === 'dialogue' || state.mode === 'shop') {
     return {
       ...state,
@@ -547,7 +726,10 @@ function interactAhead(state, map) {
   const aheadTile = getTileAt(map, ahead);
 
   if (aheadTile === 'gym_leader') {
-    const bossMonster = createMonster('pyroclaw', 7, 'gym-pyroclaw');
+    // Rematches get harder with each win, but stay within reach of your best monster.
+    const best = Math.max(...state.party.map((m) => m.level));
+    const level = Math.max(7, Math.min(7 + state.badges * 2, best + 3));
+    const bossMonster = createMonster('pyroclaw', level, 'gym-pyroclaw');
     const firstHealthyIndex = Math.max(
       0,
       state.party.findIndex((m) => m.currentHp > 0)
@@ -561,8 +743,8 @@ function interactAhead(state, map) {
         activePartyIndex: firstHealthyIndex,
         phase: 'menu',
         isGymBattle: true,
-        trainerName: 'Gym Leader Blaze',
-        log: ['Gym Leader Blaze sent out Pyroclaw (Lv.7)!'],
+        trainerName: 'Arena Champion Blaze',
+        log: [`Arena Champion Blaze sent out Pyroclaw (Lv.${level})!`],
         turnCount: 1,
       },
     };
@@ -583,6 +765,7 @@ function interactAhead(state, map) {
       ...state,
       mode: 'dialogue',
       party: state.party.map(healMonster),
+      box: state.box.map(healMonster),
       activeDialogue: 'Your party was restored to full HP!',
     };
   }
@@ -597,8 +780,7 @@ function interactAhead(state, map) {
 
   return state;
 }
-
-function buyShopItem(state, item) {
+function buyShopItem(state           , item                   )            {
   if (item === 'ball') {
     const cost = 50;
     if (state.gold < cost) {
@@ -630,7 +812,16 @@ function buyShopItem(state, item) {
   };
 }
 
-function calculateDamage(attacker, defender, move) {
+
+// --- src/core/battle.ts ---
+function calculateDamage(
+  attacker                 ,
+  defender                 ,
+  move      
+)   
+                          
+                                                          
+  {
   const multiplier = getTypeMultiplier(move.type, defender.type);
   const stab = attacker.type === move.type ? 1.2 : 1.0;
   const burnPenalty = attacker.status === 'burn' ? 0.75 : 1.0;
@@ -648,61 +839,96 @@ function calculateDamage(attacker, defender, move) {
   return { damage, effectiveness };
 }
 
-function processEnemyCounterAttack(state, logsSoFar, rng) {
-  if (!state.battle) return state;
+const STATUS_WORD = { burn: 'burned', poison: 'poisoned', paralyze: 'paralyzed' }         ;
 
-  let wild = state.battle.wildMonster;
-  const activeIndex = state.battle.activePartyIndex;
-  let playerMon = state.party[activeIndex];
-  if (!playerMon || wild.currentHp <= 0) return state;
+const foeName = (battle             )         =>
+  `${battle.isGymBattle ? "Blaze's" : 'Wild'} ${battle.wildMonster.name}`;
 
-  const logs = [...logsSoFar];
+const effectText = (effectiveness                                 )         =>
+  effectiveness === 'super'
+    ? " It's super effective!"
+    : effectiveness === 'not_very'
+    ? " It's not very effective..."
+    : '';
 
-  if (wild.status === 'paralyze' && rng() < 0.25) {
-    logs.push(`Wild ${wild.name} is paralyzed! It can't move!`);
-  } else {
-    const enemyMoves = wild.moves;
-    const chosenMove =
-      enemyMoves[Math.floor(rng() * enemyMoves.length) % enemyMoves.length] ?? enemyMoves[0];
-    const { damage, effectiveness } = calculateDamage(wild, playerMon, chosenMove);
-    const nextPlayerHp = Math.max(0, playerMon.currentHp - damage);
+// Paralysis can cost a turn, and strong moves can miss.
+function whyNoHit(
+  name        ,
+  attacker                 ,
+  move      ,
+  rng              
+)                {
+  if (attacker.status === 'paralyze' && rng() < 0.25) {
+    return `${name} is paralyzed! It can't move!`;
+  }
+  if (move.accuracy < 100 && rng() * 100 >= move.accuracy) {
+    return `${name} used ${move.name}, but it missed!`;
+  }
+  return null;
+}
 
-    const effText =
-      effectiveness === 'super'
-        ? " It's super effective!"
-        : effectiveness === 'not_very'
-        ? " It's not very effective..."
-        : '';
+function pickEnemyMove(state           , rng              )       {
+  const moves = state.battle .wildMonster.moves;
+  return moves[Math.floor(rng() * moves.length) % moves.length] ;
+}
 
-    logs.push(`Wild ${wild.name} used ${chosenMove.name}! (-${damage} HP)${effText}`);
-
-    let nextPlayerStatus = playerMon.status ?? null;
-    if (
-      !nextPlayerStatus &&
-      chosenMove.statusEffect &&
-      nextPlayerHp > 0 &&
-      rng() < chosenMove.statusEffect.chance
-    ) {
-      nextPlayerStatus = chosenMove.statusEffect.type;
-      logs.push(`${playerMon.name} was afflicted with ${nextPlayerStatus.toUpperCase()}!`);
-    }
-
-    playerMon = {
-      ...playerMon,
-      currentHp: nextPlayerHp,
-      status: nextPlayerStatus,
-    };
+function enemyAttack(
+  state           ,
+  move      ,
+  logs          ,
+  rng              
+)            {
+  const battle = state.battle ;
+  const target = state.party[battle.activePartyIndex] ;
+  const failed = whyNoHit(foeName(battle), battle.wildMonster, move, rng);
+  if (failed) {
+    logs.push(failed);
+    return state;
   }
 
+  const { damage, effectiveness } = calculateDamage(battle.wildMonster, target, move);
+  const currentHp = Math.max(0, target.currentHp - damage);
+  logs.push(`${foeName(battle)} used ${move.name}! (-${damage} HP)${effectText(effectiveness)}`);
+
+  let status = target.status ?? null;
+  if (!status && move.statusEffect && currentHp > 0 && rng() < move.statusEffect.chance) {
+    status = move.statusEffect.type;
+    logs.push(`${target.name} was ${STATUS_WORD[status]}!`);
+  }
+  return {
+    ...state,
+    party: state.party.map((m, idx) =>
+      idx === battle.activePartyIndex ? { ...m, currentHp, status } : m
+    ),
+  };
+}
+
+function processEnemyCounterAttack(
+  state           ,
+  logs                   ,
+  rng              
+)            {
+  const nextLogs = [...logs];
+  return endTurn(enemyAttack(state, pickEnemyMove(state, rng), nextLogs, rng), nextLogs);
+}
+
+function endTurn(state           , logs          )            {
+  if (!state.battle) return state;
+  let wild = state.battle.wildMonster;
+  const activeIndex = state.battle.activePartyIndex;
+  let playerMon = state.party[activeIndex] ;
+
+  // End-of-turn Burn / Poison tick on wild monster
   if (wild.currentHp > 0 && (wild.status === 'burn' || wild.status === 'poison')) {
     const dot = Math.max(1, Math.floor(wild.maxHp / 8));
     wild = {
       ...wild,
       currentHp: Math.max(1, wild.currentHp - dot),
     };
-    logs.push(`Wild ${wild.name} took ${dot} ${wild.status} damage!`);
+    logs.push(`${foeName(state.battle)} took ${dot} ${wild.status} damage!`);
   }
 
+  // End-of-turn Burn / Poison tick on player monster
   if (playerMon.currentHp > 0 && (playerMon.status === 'burn' || playerMon.status === 'poison')) {
     const dot = Math.max(1, Math.floor(playerMon.maxHp / 8));
     playerMon = {
@@ -713,7 +939,7 @@ function processEnemyCounterAttack(state, logsSoFar, rng) {
   }
 
   const updatedParty = state.party.map((m, idx) =>
-    idx === activeIndex ? playerMon : m
+    idx === activeIndex ? playerMon  : m
   );
 
   if (playerMon.currentHp <= 0) {
@@ -732,7 +958,7 @@ function processEnemyCounterAttack(state, logsSoFar, rng) {
       };
     }
 
-    const replacement = updatedParty[nextHealthyIdx];
+    const replacement = updatedParty[nextHealthyIdx] ;
     return {
       ...state,
       party: updatedParty,
@@ -759,37 +985,55 @@ function processEnemyCounterAttack(state, logsSoFar, rng) {
     },
   };
 }
-
-function executePlayerMove(state, moveIndex, rng = Math.random) {
+function executePlayerMove(
+  state           ,
+  moveIndex        ,
+  rng               = Math.random
+)            {
   if (state.mode !== 'battle' || !state.battle) return state;
 
-  const { wildMonster, activePartyIndex } = state.battle;
-  const playerMon = state.party[activePartyIndex];
-  if (!playerMon || playerMon.currentHp <= 0) return state;
+  const { activePartyIndex } = state.battle;
+  const starter = state.party[activePartyIndex];
+  if (!starter || starter.currentHp <= 0) return state;
 
-  const move = playerMon.moves[moveIndex] ?? playerMon.moves[0];
+  const move = starter.moves[moveIndex] ?? starter.moves[0] ;
+  const enemyMove = pickEnemyMove(state, rng);
+  const logs           = [];
+
+  // Quick moves go first, then the faster monster; you win ties.
+  const enemyFirst =
+    (enemyMove.priority ?? 0) - (move.priority ?? 0) ||
+    state.battle.wildMonster.speed - starter.speed;
+  if (enemyFirst > 0) {
+    state = enemyAttack(state, enemyMove, logs, rng);
+    if (state.party[activePartyIndex] .currentHp <= 0) return endTurn(state, logs);
+  }
+  const reply = (next           )            =>
+    endTurn(enemyFirst > 0 ? next : enemyAttack(next, enemyMove, logs, rng), logs);
+
+  const battle = state.battle ;
+  const { wildMonster } = battle;
+  const playerMon = state.party[activePartyIndex] ;
+  const failed = whyNoHit(playerMon.name, playerMon, move, rng);
+  if (failed) {
+    logs.push(failed);
+    return reply({ ...state, battle: { ...battle, lastEffectiveness: 'not_very' } });
+  }
+
   const { damage, effectiveness } = calculateDamage(playerMon, wildMonster, move);
   const nextWildHp = Math.max(0, wildMonster.currentHp - damage);
+  logs.push(`${playerMon.name} used ${move.name}! (-${damage} HP)${effectText(effectiveness)}`);
 
-  const effText =
-    effectiveness === 'super'
-      ? " It's super effective!"
-      : effectiveness === 'not_very'
-      ? " It's not very effective..."
-      : '';
-
-  const logs = [
-    `${playerMon.name} used ${move.name}! (-${damage} HP)${effText}`,
-  ];
-
+  // Drain healing
   let nextPlayerMon = playerMon;
   if (move.drainRatio && damage > 0) {
     const healed = Math.max(1, Math.round(damage * move.drainRatio));
     const newHp = Math.min(playerMon.maxHp, playerMon.currentHp + healed);
     nextPlayerMon = { ...playerMon, currentHp: newHp };
-    logs.push(`${playerMon.name} drained ${healed} HP!`);
+    logs.push(`${playerMon.name} drained ${newHp - playerMon.currentHp} HP!`);
   }
 
+  // Inflict status effect on wild monster
   let nextWildStatus = wildMonster.status ?? null;
   if (
     !nextWildStatus &&
@@ -798,10 +1042,10 @@ function executePlayerMove(state, moveIndex, rng = Math.random) {
     rng() < move.statusEffect.chance
   ) {
     nextWildStatus = move.statusEffect.type;
-    logs.push(`Wild ${wildMonster.name} was ${nextWildStatus.toUpperCase()}ED!`);
+    logs.push(`${foeName(battle)} was ${STATUS_WORD[nextWildStatus]}!`);
   }
 
-  const updatedWild = {
+  const updatedWild                  = {
     ...wildMonster,
     currentHp: nextWildHp,
     status: nextWildStatus,
@@ -813,7 +1057,7 @@ function executePlayerMove(state, moveIndex, rng = Math.random) {
 
   if (nextWildHp <= 0) {
     const xpGain = wildMonster.level * 22;
-    const goldGain = state.battle.isGymBattle ? 200 : wildMonster.level * 12;
+    const goldGain = battle.isGymBattle ? 200 : wildMonster.level * 12;
     const { monster: leveledMon, leveledUp, evolvedFrom } = awardXp(nextPlayerMon, xpGain);
     const updatedParty = partyWithPlayerUpdate.map((m, idx) =>
       idx === activePartyIndex ? leveledMon : m
@@ -825,41 +1069,47 @@ function executePlayerMove(state, moveIndex, rng = Math.random) {
       ...(evolvedFrom
         ? [`✨ What?! ${evolvedFrom} evolved into ${leveledMon.name}!`]
         : []),
-      ...(state.battle.isGymBattle
-        ? [`🏆 Defeated ${state.battle.trainerName}! Earned the Flame Badge!`]
+      ...(battle.isGymBattle
+        ? [
+            state.badges === 0
+              ? `🏆 Defeated ${battle.trainerName}! Earned the Flame Badge!`
+              : `🏆 Beat ${battle.trainerName} again! Win #${state.badges + 1}`,
+          ]
         : []),
     ];
 
     return {
       ...state,
       gold: state.gold + goldGain,
-      badges: state.battle.isGymBattle ? state.badges + 1 : state.badges,
+      badges: battle.isGymBattle ? state.badges + 1 : state.badges,
       party: updatedParty,
       battle: {
-        ...state.battle,
+        ...battle,
         wildMonster: updatedWild,
         phase: 'victory',
         lastEffectiveness: effectiveness,
         log: victoryLogs,
-        turnCount: state.battle.turnCount + 1,
+        turnCount: battle.turnCount + 1,
       },
     };
   }
 
-  const intermediateState = {
+  const intermediateState            = {
     ...state,
     party: partyWithPlayerUpdate,
     battle: {
-      ...state.battle,
+      ...battle,
       wildMonster: updatedWild,
       lastEffectiveness: effectiveness,
     },
   };
 
-  return processEnemyCounterAttack(intermediateState, logs, rng);
+  return reply(intermediateState);
 }
-
-function attemptCatchMonster(state, rng = Math.random) {
+function attemptCatchMonster(
+  state           ,
+  rng               = Math.random
+)            {
   if (state.mode !== 'battle' || !state.battle) return state;
 
   if (state.battle.isGymBattle) {
@@ -894,23 +1144,23 @@ function attemptCatchMonster(state, rng = Math.random) {
   const remainingBalls = state.monsterBalls - 1;
 
   if (rng() <= catchChance) {
-    const caughtInstance = {
+    const caughtInstance                  = {
       ...wildMonster,
       uid: `caught-${wildMonster.speciesId}-${Date.now()}`,
     };
-    const nextParty =
-      state.party.length < 6 ? [...state.party, caughtInstance] : state.party;
+    const hasRoom = state.party.length < 6;
     const storageMsg =
-      state.party.length < 6
+      hasRoom
         ? `${wildMonster.name} joined your party!`
-        : `${wildMonster.name} was sent to your storage box!`;
+        : `${wildMonster.name} was sent to your Box!`;
 
     return {
       ...state,
       monsterBalls: remainingBalls,
       caughtCount: state.caughtCount + 1,
       gold: state.gold + 25,
-      party: nextParty,
+      party: hasRoom ? [...state.party, caughtInstance] : state.party,
+      box: hasRoom ? state.box : [...state.box, caughtInstance],
       battle: {
         ...state.battle,
         phase: 'caught',
@@ -923,7 +1173,7 @@ function attemptCatchMonster(state, rng = Math.random) {
     };
   }
 
-  const stateAfterThrow = {
+  const stateAfterThrow            = {
     ...state,
     monsterBalls: remainingBalls,
   };
@@ -937,8 +1187,10 @@ function attemptCatchMonster(state, rng = Math.random) {
     rng
   );
 }
-
-function usePotionInBattle(state, rng = Math.random) {
+function usePotionInBattle(
+  state           ,
+  rng               = Math.random
+)            {
   if (state.mode !== 'battle' || !state.battle) return state;
 
   if (state.potions <= 0) {
@@ -956,6 +1208,17 @@ function usePotionInBattle(state, rng = Math.random) {
   const playerMon = state.party[activeIdx];
   if (!playerMon) return state;
 
+  if (playerMon.currentHp >= playerMon.maxHp && !playerMon.status) {
+    return {
+      ...state,
+      battle: {
+        ...state.battle,
+        phase: 'menu',
+        log: [`${playerMon.name} is already in top shape!`],
+      },
+    };
+  }
+
   const healAmount = 22;
   const newHp = Math.min(playerMon.maxHp, playerMon.currentHp + healAmount);
   const actualHealed = newHp - playerMon.currentHp;
@@ -964,7 +1227,7 @@ function usePotionInBattle(state, rng = Math.random) {
     idx === activeIdx ? { ...m, currentHp: newHp, status: null } : m
   );
 
-  const stateAfterHeal = {
+  const stateAfterHeal            = {
     ...state,
     potions: state.potions - 1,
     party: updatedParty,
@@ -976,15 +1239,18 @@ function usePotionInBattle(state, rng = Math.random) {
     rng
   );
 }
-
-function switchActiveMonster(state, newPartyIndex, rng = Math.random) {
+function switchActiveMonster(
+  state           ,
+  newPartyIndex        ,
+  rng               = Math.random
+)            {
   if (state.mode !== 'battle' || !state.battle) return state;
   const targetMon = state.party[newPartyIndex];
   if (!targetMon || targetMon.currentHp <= 0 || newPartyIndex === state.battle.activePartyIndex) {
     return state;
   }
 
-  const switchedState = {
+  const switchedState            = {
     ...state,
     battle: {
       ...state.battle,
@@ -999,8 +1265,7 @@ function switchActiveMonster(state, newPartyIndex, rng = Math.random) {
     rng
   );
 }
-
-function fleeBattle(state) {
+function fleeBattle(state           )            {
   if (state.mode !== 'battle' || !state.battle) return state;
   if (state.battle.isGymBattle) {
     return {
@@ -1008,7 +1273,7 @@ function fleeBattle(state) {
       battle: {
         ...state.battle,
         phase: 'menu',
-        log: ["You can't run from a Gym Leader battle!"],
+        log: ["You can't run from an Arena Champion battle!"],
       },
     };
   }
@@ -1019,8 +1284,7 @@ function fleeBattle(state) {
     activeDialogue: 'Got away safely!',
   };
 }
-
-function finishBattle(state) {
+function finishBattle(state           )            {
   if (!state.battle) return state;
 
   if (state.battle.phase === 'defeat') {
@@ -1030,6 +1294,7 @@ function finishBattle(state) {
       playerPos: { x: 7, y: 5 },
       playerDir: 'up',
       party: state.party.map(healMonster),
+      box: state.box.map(healMonster),
       battle: null,
       activeDialogue: 'You hurried back to Sunleaf Town and healed your party!',
     };
@@ -1043,14 +1308,16 @@ function finishBattle(state) {
   };
 }
 
-class RetroAudio {
-  ctx = null;
-  muted = false;
 
-  ensureContext() {
+// --- src/client/audio.ts ---
+class RetroAudio {
+          ctx                      = null;
+         muted = false;
+
+          ensureContext()                      {
     if (this.muted || typeof window === 'undefined') return null;
     if (!this.ctx) {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const AudioCtx = window.AudioContext || (window                                                          ).webkitAudioContext;
       if (AudioCtx) {
         this.ctx = new AudioCtx();
       }
@@ -1061,7 +1328,13 @@ class RetroAudio {
     return this.ctx;
   }
 
-  playTone(freq, durationMs, type = 'square', delayMs = 0, volume = 0.06) {
+          playTone(
+    freq        ,
+    durationMs        ,
+    type                 = 'square',
+    delayMs = 0,
+    volume = 0.06
+  )       {
     const ctx = this.ensureContext();
     if (!ctx) return;
 
@@ -1082,22 +1355,22 @@ class RetroAudio {
     osc.stop(startTime + durationMs / 1000);
   }
 
-  playStep() {
+         playStep()       {
     this.playTone(150, 45, 'triangle', 0, 0.04);
   }
 
-  playBump() {
+         playBump()       {
     this.playTone(90, 90, 'sawtooth', 0, 0.05);
   }
 
-  playEncounter() {
+         playEncounter()       {
     const notes = [330, 392, 494, 587, 659, 784];
     notes.forEach((n, idx) => {
       this.playTone(n, 70, 'square', idx * 65, 0.07);
     });
   }
 
-  playAttack(effectiveness = 'normal') {
+         playAttack(effectiveness                                  = 'normal')       {
     if (effectiveness === 'super') {
       this.playTone(520, 80, 'square', 0, 0.08);
       this.playTone(780, 120, 'square', 75, 0.09);
@@ -1111,31 +1384,41 @@ class RetroAudio {
     }
   }
 
-  playBallThrow() {
+         playBallThrow()       {
     this.playTone(440, 80, 'sine', 0, 0.06);
     this.playTone(660, 100, 'sine', 80, 0.06);
   }
 
-  playCaptureSuccess() {
+         playCaptureSuccess()       {
     this.playTone(523.25, 110, 'square', 0, 0.07);
     this.playTone(659.25, 110, 'square', 120, 0.07);
     this.playTone(783.99, 110, 'square', 240, 0.07);
     this.playTone(1046.5, 280, 'square', 360, 0.08);
   }
 
-  playHeal() {
+         playHeal()       {
     this.playTone(523.25, 120, 'triangle', 0, 0.07);
     this.playTone(659.25, 120, 'triangle', 130, 0.07);
     this.playTone(783.99, 240, 'triangle', 260, 0.08);
   }
 }
-
 const soundFX = new RetroAudio();
 
-function drawTile(ctx, tile, px, py, size, timeMs) {
+
+// --- src/client/sprites.ts ---
+function drawTile(
+  ctx                          ,
+  tile          ,
+  px        ,
+  py        ,
+  size        ,
+  timeMs        
+)       {
+  // Base grass under everything
   ctx.fillStyle = '#58b858';
   ctx.fillRect(px, py, size, size);
 
+  // Subtle grass blade detail
   ctx.fillStyle = '#4ca64c';
   ctx.fillRect(px + size * 0.2, py + size * 0.25, 3, 3);
   ctx.fillRect(px + size * 0.7, py + size * 0.65, 3, 3);
@@ -1232,10 +1515,12 @@ function drawTile(ctx, tile, px, py, size, timeMs) {
       ctx.fillRect(px, py, size, size);
       const cx = px + size / 2;
       const cy = py + size / 2;
+      // Leader Cape & Armor
       ctx.fillStyle = '#991b1b';
       ctx.fillRect(cx - 9, cy - 2, 18, 12);
       ctx.fillStyle = '#fde68a';
       ctx.fillRect(cx - 7, cy - 12, 14, 10);
+      // Spiky Gold Hair / Crown
       ctx.fillStyle = '#facc15';
       ctx.fillRect(cx - 8, cy - 16, 16, 5);
       ctx.fillStyle = '#111827';
@@ -1260,8 +1545,15 @@ function drawTile(ctx, tile, px, py, size, timeMs) {
       break;
   }
 }
-
-function drawPlayer(ctx, px, py, size, dir, isMoving, timeMs) {
+function drawPlayer(
+  ctx                          ,
+  px        ,
+  py        ,
+  size        ,
+  dir           ,
+  isMoving         ,
+  timeMs        
+)       {
   const bounce = isMoving ? Math.abs(Math.sin(timeMs / 90)) * 3 : 0;
   const cx = px + size / 2;
   const cy = py + size / 2 - bounce;
@@ -1297,11 +1589,18 @@ function drawPlayer(ctx, px, py, size, dir, isMoving, timeMs) {
     ctx.fillRect(cx + 4, cy - 8, 2, 3);
   }
 }
-
-function drawMonsterSprite(ctx, monster, cx, cy, radius, timeMs, isBackSprite = false) {
+function drawMonsterSprite(
+  ctx                          ,
+  monster                 ,
+  cx        ,
+  cy        ,
+  radius        ,
+  timeMs        ,
+  isBackSprite = false
+)       {
   const bob = Math.sin(timeMs / 260) * 3;
   const y = cy + bob;
-  const isEvolved = ['pyroclaw', 'hydroray', 'floravine', 'raijolt'].includes(
+  const isEvolved = ['pyroclaw', 'hydroray', 'floravine', 'stormtail'].includes(
     monster.speciesId
   );
   const scale = isEvolved ? 1.15 : 1.0;
@@ -1329,7 +1628,7 @@ function drawMonsterSprite(ctx, monster, cx, cy, radius, timeMs, isBackSprite = 
     ctx.beginPath();
     ctx.ellipse(0, -radius * 0.95, radius * 0.45, radius * 0.22, -0.4, 0, Math.PI * 2);
     ctx.fill();
-  } else if (monster.speciesId === 'voltmouse' || monster.speciesId === 'raijolt') {
+  } else if (monster.speciesId === 'voltmouse' || monster.speciesId === 'stormtail') {
     ctx.fillStyle = '#facc15';
     ctx.fillRect(-radius * 0.65, -radius * 1.15, radius * 0.28, radius * 0.6);
     ctx.fillRect(radius * 0.35, -radius * 1.15, radius * 0.28, radius * 0.6);
@@ -1345,6 +1644,7 @@ function drawMonsterSprite(ctx, monster, cx, cy, radius, timeMs, isBackSprite = 
     ctx.fill();
   }
 
+  // Evolved Gold Crest
   if (isEvolved) {
     ctx.fillStyle = '#facc15';
     ctx.beginPath();
@@ -1382,16 +1682,22 @@ function drawMonsterSprite(ctx, monster, cx, cy, radius, timeMs, isBackSprite = 
   ctx.restore();
 }
 
+
+// --- src/client/main.ts ---
+
+
+
+
 const STORAGE_KEY = 'pocket_monsters_save_v2';
 const TILE_SIZE = 32;
 
-function loadSavedState() {
+function loadSavedState()            {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return createInitialGameState();
-    const parsed = JSON.parse(raw);
+    const parsed = JSON.parse(raw)             ;
     if (parsed && parsed.party && parsed.playerPos && typeof parsed.gold === 'number') {
-      return parsed;
+      return migrateSave(parsed);
     }
   } catch {
     // Ignore storage errors
@@ -1399,7 +1705,7 @@ function loadSavedState() {
   return createInitialGameState();
 }
 
-function saveState(state) {
+function saveState(state           )       {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
@@ -1408,16 +1714,19 @@ function saveState(state) {
 }
 
 class PocketMonstersApp {
-  state = loadSavedState();
-  canvas;
-  ctx;
-  renderX = this.state.playerPos.x;
-  renderY = this.state.playerPos.y;
-  isInterpolating = false;
-  hitFlashUntil = 0;
+          state            = loadSavedState();
+          canvas                   ;
+          ctx                          ;
+
+          renderX = this.state.playerPos.x;
+          renderY = this.state.playerPos.y;
+          isInterpolating = false;
+          hitFlashUntil = 0;
+          boxOpen = false;
+          boxPick                = null;
 
   constructor() {
-    const canvasEl = document.getElementById('game-canvas');
+    const canvasEl = document.getElementById('game-canvas')                            ;
     if (!canvasEl) {
       throw new Error('Missing #game-canvas element');
     }
@@ -1434,9 +1743,10 @@ class PocketMonstersApp {
     requestAnimationFrame((t) => this.loop(t));
   }
 
-  setState(next) {
+          setState(next           )       {
     const prevMode = this.state.mode;
     this.state = next;
+    if (next.mode !== 'overworld') this.boxOpen = false;
     saveState(this.state);
     this.updateHud();
 
@@ -1450,7 +1760,7 @@ class PocketMonstersApp {
     }
   }
 
-  handleMoveInput(dir) {
+         handleMoveInput(dir           )       {
     if (this.state.mode !== 'overworld' || this.isInterpolating) return;
 
     const prevPos = this.state.playerPos;
@@ -1471,7 +1781,7 @@ class PocketMonstersApp {
     this.setState(next);
   }
 
-  handleActionA() {
+         handleActionA()       {
     if (
       this.state.mode === 'overworld' ||
       this.state.mode === 'dialogue' ||
@@ -1497,7 +1807,11 @@ class PocketMonstersApp {
     }
   }
 
-  handleActionB() {
+         handleActionB()       {
+    if (this.boxOpen) {
+      this.toggleBox(false);
+      return;
+    }
     if (this.state.mode === 'dialogue' || this.state.mode === 'shop') {
       this.setState({
         ...this.state,
@@ -1517,7 +1831,55 @@ class PocketMonstersApp {
     }
   }
 
-  setBattlePhase(phase) {
+          toggleBox(open         )       {
+    this.boxOpen = open;
+    this.boxPick = null;
+    this.renderActionPanel();
+  }
+
+          renderBox(panel             )       {
+    const choosing = this.boxPick === null ? this.state.box : this.state.party;
+    const wrap = document.createElement('div');
+    wrap.className = 'battle-controls';
+    wrap.innerHTML = `
+      <div style="font-size:12px;margin-bottom:6px;color:#fde047;">${
+        this.boxPick === null
+          ? 'Your Box: pick a monster to take'
+          : `Swap ${this.state.box[this.boxPick] .name} with who?`
+      }</div>
+      <div class="battle-grid" style="max-height:190px;overflow-y:auto;">
+        ${choosing
+          .map(
+            (m, idx) => `
+          <button class="action-btn move-btn" data-pick="${idx}">
+            <strong>${m.name} (Lv.${m.level})</strong>
+            <small>${m.type} • HP ${m.currentHp}/${m.maxHp}</small>
+          </button>
+        `
+          )
+          .join('')}
+        <button class="action-btn back-btn" id="close-box">← Close (B)</button>
+      </div>
+    `;
+    panel.appendChild(wrap);
+    wrap.querySelectorAll('button[data-pick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number((btn               ).dataset.pick);
+        if (this.boxPick === null && this.state.party.length >= 6) {
+          this.boxPick = idx;
+        } else {
+          soundFX.playHeal();
+          this.setState(takeFromBox(this.state, this.boxPick ?? idx, idx));
+          this.boxPick = null;
+          this.boxOpen = this.state.box.length > 0;
+        }
+        this.renderActionPanel();
+      });
+    });
+    wrap.querySelector('#close-box')?.addEventListener('click', () => this.toggleBox(false));
+  }
+
+          setBattlePhase(phase                                           )       {
     if (!this.state.battle) return;
     this.setState({
       ...this.state,
@@ -1528,19 +1890,26 @@ class PocketMonstersApp {
     });
   }
 
-  updateHud() {
+          buy(item                   )       {
+    const next = buyShopItem(this.state, item);
+    if (next.gold < this.state.gold) soundFX.playHeal();
+    else soundFX.playBump();
+    this.setState(next);
+  }
+
+          updateHud()       {
     const hudParty = document.getElementById('hud-party');
     const hudItems = document.getElementById('hud-items');
     if (hudParty) {
       const healthyCount = this.state.party.filter((m) => m.currentHp > 0).length;
-      hudParty.textContent = `Party:${healthyCount}/${this.state.party.length} | Dex:${this.state.caughtCount} | 🏆:${this.state.badges}`;
+      hudParty.textContent = `Party:${healthyCount}/${this.state.party.length} | Caught:${this.state.caughtCount} | 🏆:${this.state.badges}`;
     }
     if (hudItems) {
       hudItems.textContent = `$${this.state.gold} | Balls:${this.state.monsterBalls} | Potions:${this.state.potions}`;
     }
   }
 
-  renderActionPanel() {
+          renderActionPanel()       {
     const panel = document.getElementById('context-panel');
     if (!panel) return;
     panel.innerHTML = '';
@@ -1560,12 +1929,10 @@ class PocketMonstersApp {
       `;
       panel.appendChild(shopBox);
       document.getElementById('buy-ball-btn')?.addEventListener('click', () => {
-        soundFX.playHeal();
-        this.setState(buyShopItem(this.state, 'ball'));
+        this.buy('ball');
       });
       document.getElementById('buy-potion-btn')?.addEventListener('click', () => {
-        soundFX.playHeal();
-        this.setState(buyShopItem(this.state, 'potion'));
+        this.buy('potion');
       });
       document.getElementById('close-shop-btn')?.addEventListener('click', () => {
         this.handleActionB();
@@ -1584,6 +1951,11 @@ class PocketMonstersApp {
       document.getElementById('dialogue-ok-btn')?.addEventListener('click', () => {
         this.handleActionA();
       });
+      return;
+    }
+
+    if (this.state.mode === 'overworld' && this.boxOpen) {
+      this.renderBox(panel);
       return;
     }
 
@@ -1608,14 +1980,20 @@ class PocketMonstersApp {
             )
             .join('')}
         </div>
+        ${
+          this.state.box.length > 0
+            ? `<button class="action-btn back-btn full-width" style="margin-top:6px" id="open-box">📦 Box (${this.state.box.length})</button>`
+            : ''
+        }
       `;
       panel.appendChild(info);
+      info.querySelector('#open-box')?.addEventListener('click', () => this.toggleBox(true));
       return;
     }
 
     if (this.state.mode === 'battle' && this.state.battle) {
       const battle = this.state.battle;
-      const activeMon = this.state.party[battle.activePartyIndex] ?? this.state.party[0];
+      const activeMon = this.state.party[battle.activePartyIndex] ?? this.state.party[0] ;
 
       const container = document.createElement('div');
       container.className = 'battle-controls';
@@ -1632,7 +2010,7 @@ class PocketMonstersApp {
         `;
         container.querySelectorAll('button[data-cmd]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            const cmd = btn.dataset.cmd;
+            const cmd = (btn               ).dataset.cmd;
             if (cmd === 'fight') this.setBattlePhase('move_select');
             if (cmd === 'ball') {
               soundFX.playBallThrow();
@@ -1643,8 +2021,10 @@ class PocketMonstersApp {
               this.setState(next);
             }
             if (cmd === 'potion') {
-              soundFX.playHeal();
-              this.setState(usePotionInBattle(this.state));
+              const next = usePotionInBattle(this.state);
+              if (next.potions < this.state.potions) soundFX.playHeal();
+              else soundFX.playBump();
+              this.setState(next);
             }
             if (cmd === 'party') this.setBattlePhase('party_select');
             if (cmd === 'run') this.setState(fleeBattle(this.state));
@@ -1670,7 +2050,7 @@ class PocketMonstersApp {
         `;
         container.querySelectorAll('button[data-move]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            const idx = Number(btn.dataset.move ?? 0);
+            const idx = Number((btn               ).dataset.move ?? 0);
             const next = executePlayerMove(this.state, idx);
             soundFX.playAttack(next.battle?.lastEffectiveness ?? 'normal');
             this.hitFlashUntil = performance.now() + 260;
@@ -1700,7 +2080,7 @@ class PocketMonstersApp {
         `;
         container.querySelectorAll('button[data-switch]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            const idx = Number(btn.dataset.switch ?? 0);
+            const idx = Number((btn               ).dataset.switch ?? 0);
             this.setState(switchActiveMonster(this.state, idx));
           });
         });
@@ -1722,7 +2102,7 @@ class PocketMonstersApp {
     }
   }
 
-  bindInputs() {
+          bindInputs()       {
     window.addEventListener('keydown', (e) => {
       const key = e.key.toLowerCase();
       if (key === 'arrowup' || key === 'w') {
@@ -1743,15 +2123,20 @@ class PocketMonstersApp {
       } else if (key === 'escape' || key === 'x' || key === 'backspace') {
         e.preventDefault();
         this.handleActionB();
+      } else if (/^[1-9]$/.test(key)) {
+        // Number keys press the buttons shown under the screen, in order.
+        document
+          .querySelectorAll                   ('#context-panel .battle-grid button')
+          [Number(key) - 1]?.click();
       }
     });
 
-    const bindHoldButton = (id, dir) => {
+    const bindHoldButton = (id        , dir           ) => {
       const btn = document.getElementById(id);
       if (!btn) return;
-      let intervalId = null;
+      let intervalId                = null;
 
-      const start = (ev) => {
+      const start = (ev       ) => {
         ev.preventDefault();
         this.handleMoveInput(dir);
         if (intervalId !== null) clearInterval(intervalId);
@@ -1788,19 +2173,34 @@ class PocketMonstersApp {
 
     document.getElementById('btn-mute')?.addEventListener('click', (e) => {
       soundFX.muted = !soundFX.muted;
-      e.currentTarget.textContent = soundFX.muted ? '🔇 Muted' : '🔊 SFX On';
+      (e.currentTarget               ).textContent = soundFX.muted ? '🔇 Muted' : '🔊 SFX On';
     });
 
-    document.getElementById('btn-reset')?.addEventListener('click', () => {
+    document.getElementById('btn-reset')?.addEventListener('click', (e) => {
+      // Wiping the save takes a second tap.
+      const btn = e.currentTarget               ;
+      if (!btn.dataset.sure) {
+        const label = btn.textContent;
+        btn.dataset.sure = '1';
+        btn.textContent = 'Erase save?';
+        setTimeout(() => {
+          delete btn.dataset.sure;
+          btn.textContent = label;
+        }, 3000);
+        return;
+      }
+      delete btn.dataset.sure;
+      this.boxOpen = false;
       localStorage.removeItem(STORAGE_KEY);
       const fresh = createInitialGameState();
       this.renderX = fresh.playerPos.x;
       this.renderY = fresh.playerPos.y;
       this.setState(fresh);
+      this.renderActionPanel();
     });
   }
 
-  loop(timeMs) {
+          loop(timeMs        )       {
     const speed = 0.22;
     const dx = this.state.playerPos.x - this.renderX;
     const dy = this.state.playerPos.y - this.renderY;
@@ -1823,7 +2223,7 @@ class PocketMonstersApp {
     requestAnimationFrame((t) => this.loop(t));
   }
 
-  drawOverworldScene(timeMs) {
+          drawOverworldScene(timeMs        )       {
     const { width, height } = this.canvas;
     this.ctx.clearRect(0, 0, width, height);
 
@@ -1861,7 +2261,14 @@ class PocketMonstersApp {
     this.ctx.restore();
   }
 
-  drawHpBar(x, y, w, h, current, max) {
+          drawHpBar(
+    x        ,
+    y        ,
+    w        ,
+    h        ,
+    current        ,
+    max        
+  )       {
     const ratio = Math.max(0, Math.min(1, current / max));
     this.ctx.fillStyle = '#334155';
     this.ctx.fillRect(x, y, w, h);
@@ -1870,14 +2277,14 @@ class PocketMonstersApp {
     this.ctx.fillRect(x + 1, y + 1, Math.round((w - 2) * ratio), h - 2);
   }
 
-  drawBattleScene(timeMs) {
+          drawBattleScene(timeMs        )       {
     const battle = this.state.battle;
     if (!battle) return;
 
     const { width, height } = this.canvas;
     const wild = battle.wildMonster;
     const playerMon =
-      this.state.party[battle.activePartyIndex] ?? this.state.party[0];
+      this.state.party[battle.activePartyIndex] ?? this.state.party[0] ;
 
     const grad = this.ctx.createLinearGradient(0, 0, 0, height);
     grad.addColorStop(0, battle.isGymBattle ? '#fecaca' : '#bae6fd');
@@ -1906,6 +2313,7 @@ class PocketMonstersApp {
 
     drawMonsterSprite(this.ctx, playerMon, width * 0.26, height * 0.62, 36, timeMs, true);
 
+    // Wild Status Card
     this.ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
     this.ctx.fillRect(10, 10, 185, 52);
     this.ctx.fillStyle = '#f8fafc';
@@ -1916,6 +2324,7 @@ class PocketMonstersApp {
     this.ctx.font = '11px monospace';
     this.ctx.fillText(`HP: ${wild.currentHp}/${wild.maxHp} (${wild.type})`, 16, 55);
 
+    // Player Status Card
     this.ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
     this.ctx.fillRect(width - 195, height * 0.48, 185, 56);
     this.ctx.fillStyle = '#f8fafc';
@@ -1950,9 +2359,8 @@ class PocketMonstersApp {
 
     this.ctx.fillStyle = '#f8fafc';
     this.ctx.font = '11px monospace';
-    const recentLogs = battle.log.slice(-2);
-    recentLogs.forEach((line, idx) => {
-      this.ctx.fillText(line.slice(0, 48), 14, logY + 23 + idx * 20);
+    battle.log.slice(-4).forEach((line, idx) => {
+      this.ctx.fillText(line, 14, logY + 14 + idx * 14, width - 28);
     });
   }
 }

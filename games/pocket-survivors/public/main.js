@@ -1,8 +1,145 @@
-// Auto-generated bundle for Pocket Survivors Mobile PWA (v2 with Meta-Progression, Weapon Evolutions & Boss Projectiles)
+// Built by scripts/build.ts; edit src/ instead
 (function () {
 "use strict";
 
-const WEAPON_CATALOG = {
+// --- src/core/types.ts ---
+                          
+                     
+                     
+ 
+
+                                                                              
+
+                                 
+                        
+                        
+                         
+                            
+                          
+                                       
+                                                              
+                         
+ 
+
+                                                           
+
+                                
+                      
+                           
+                     
+                     
+                          
+                      
+                         
+                         
+                          
+                           
+                         
+                               
+ 
+
+                             
+                      
+                     
+                     
+                      
+                      
+                          
+                          
+                                       
+                         
+                          
+ 
+
+                                  
+                      
+                     
+                     
+                      
+                      
+                          
+                          
+                       
+ 
+
+                        
+                      
+                     
+                     
+                         
+                         
+ 
+
+                                
+                      
+                         
+                               
+                                          
+                         
+ 
+
+                                                                                     
+
+                                  
+                              
+                              
+                              
+                             
+                             
+ 
+
+                              
+                     
+                     
+                           
+                           
+                          
+                      
+                         
+                         
+                                
+                         
+                      
+                            
+                                
+                                   
+                               
+                                              
+ 
+
+                                
+                                                      
+                              
+                               
+                               
+                        
+                         
+                        
+                              
+                              
+                                 
+                               
+                                             
+                                              
+                                                        
+                                  
+                                                    
+ 
+
+
+// --- src/core/engine.ts ---
+const WEAPON_CATALOG         
+           
+   
+                          
+                                 
+                                
+                                  
+                               
+                           
+                                 
+   
+  = {
   fireball: {
     name: 'Ember Fireball',
     evolvedName: 'Inferno Nova',
@@ -41,7 +178,9 @@ const WEAPON_CATALOG = {
   },
 };
 
-const ALL_UPGRADES = [
+const BASE_SPEED = 115;
+
+const ALL_UPGRADES                           = [
   {
     id: 'fireball',
     title: '🔥 Ember Fireball',
@@ -92,8 +231,7 @@ const ALL_UPGRADES = [
     color: '#06b6d4',
   },
 ];
-
-function createDefaultMeta() {
+function createDefaultMeta()                  {
   return {
     bankedGold: 0,
     damageRank: 0,
@@ -102,9 +240,8 @@ function createDefaultMeta() {
     greedRank: 0,
   };
 }
-
-function getMetaUpgradeCost(key, currentRank) {
-  const baseCosts = {
+function getMetaUpgradeCost(key                , currentRank        )         {
+  const baseCosts                                 = {
     damageRank: 30,
     healthRank: 25,
     speedRank: 25,
@@ -112,8 +249,10 @@ function getMetaUpgradeCost(key, currentRank) {
   };
   return Math.round(baseCosts[key] * Math.pow(1.5, currentRank));
 }
-
-function buyMetaUpgrade(meta, key) {
+function buyMetaUpgrade(
+  meta                 ,
+  key                
+)                  {
   const currentRank = meta[key];
   const cost = getMetaUpgradeCost(key, currentRank);
   if (meta.bankedGold < cost) return meta;
@@ -124,8 +263,11 @@ function buyMetaUpgrade(meta, key) {
     [key]: currentRank + 1,
   };
 }
-
-function createWeaponInstance(id, level = 1, damageMultiplier = 1.0) {
+function createWeaponInstance(
+  id          ,
+  level = 1,
+  damageMultiplier = 1.0
+)                 {
   const spec = WEAPON_CATALOG[id];
   const evolved = level >= 4;
   const evoBoost = evolved ? 1.35 : 1.0;
@@ -143,12 +285,13 @@ function createWeaponInstance(id, level = 1, damageMultiplier = 1.0) {
     range: Math.round(spec.baseRange * (1 + (level - 1) * 0.14) * (evolved ? 1.25 : 1.0)),
   };
 }
-
-function createInitialSurvivalState(meta = createDefaultMeta()) {
+function createInitialSurvivalState(
+  meta                  = createDefaultMeta()
+)                {
   const arenaWidth = 640;
   const arenaHeight = 480;
   const maxHp = 100 + meta.healthRank * 25;
-  const speed = Math.round(115 * (1 + meta.speedRank * 0.12));
+  const speed = Math.round(BASE_SPEED * (1 + meta.speedRank * 0.12));
   const magnetRadius = Math.round(68 * (1 + meta.greedRank * 0.25));
   const dmgMult = 1 + meta.damageRank * 0.15;
 
@@ -188,8 +331,7 @@ function createInitialSurvivalState(meta = createDefaultMeta()) {
     upgradeChoices: [],
   };
 }
-
-function triggerDash(state) {
+function triggerDash(state               )                {
   if (state.mode !== 'playing' || state.player.dashCooldown > 0) {
     return state;
   }
@@ -199,13 +341,17 @@ function triggerDash(state) {
     player: {
       ...state.player,
       dashActiveTimer: 0.22,
-      dashCooldown: 2.2,
+      dashCooldown: (2.2 * BASE_SPEED) / state.player.speed, // faster boots, faster dash
       invulnTimer: 0.3,
     },
   };
 }
-
-function spawnEnemy(state, kind, indexSeed, rng = Math.random) {
+function spawnEnemy(
+  state               ,
+  kind           ,
+  indexSeed        ,
+  rng               = Math.random
+)                {
   const angle = rng() * Math.PI * 2;
   const dist = 210 + rng() * 60;
   const x = Math.max(
@@ -281,19 +427,21 @@ function spawnEnemy(state, kind, indexSeed, rng = Math.random) {
   }
 }
 
-function pickUpgradeChoices(rng) {
+function pickUpgradeChoices(rng              )                           {
   const pool = [...ALL_UPGRADES];
-  const chosen = [];
+  const chosen                  = [];
 
   while (chosen.length < 3 && pool.length > 0) {
     const idx = Math.floor(rng() * pool.length) % pool.length;
-    chosen.push(pool[idx]);
+    chosen.push(pool[idx] );
     pool.splice(idx, 1);
   }
   return chosen;
 }
-
-function applyUpgradeChoice(state, upgradeId) {
+function applyUpgradeChoice(
+  state               ,
+  upgradeId        
+)                {
   if (state.mode !== 'level_up') return state;
 
   const p = state.player;
@@ -337,13 +485,14 @@ function applyUpgradeChoice(state, upgradeId) {
     };
   }
 
-  if (WEAPON_CATALOG[upgradeId]) {
-    const existing = p.weapons.find((w) => w.id === upgradeId);
+  const weaponId = upgradeId            ;
+  if (WEAPON_CATALOG[weaponId]) {
+    const existing = p.weapons.find((w) => w.id === weaponId);
     const updatedWeapons = existing
       ? p.weapons.map((w) =>
-          w.id === upgradeId ? createWeaponInstance(upgradeId, w.level + 1, dmgMult) : w
+          w.id === weaponId ? createWeaponInstance(weaponId, w.level + 1, dmgMult) : w
         )
-      : [...p.weapons, createWeaponInstance(upgradeId, 1, dmgMult)];
+      : [...p.weapons, createWeaponInstance(weaponId, 1, dmgMult)];
 
     return {
       ...state,
@@ -362,8 +511,12 @@ function applyUpgradeChoice(state, upgradeId) {
     upgradeChoices: [],
   };
 }
-
-function stepSurvivalGame(state, inputDir, dt, rng = Math.random) {
+function stepSurvivalGame(
+  state               ,
+  inputDir         ,
+  dt        ,
+  rng               = Math.random
+)                {
   if (state.mode !== 'playing') return state;
 
   const clampedDt = Math.min(0.1, Math.max(0.001, dt));
@@ -371,6 +524,7 @@ function stepSurvivalGame(state, inputDir, dt, rng = Math.random) {
   const nextWave = 1 + Math.floor(nextElapsed / 20);
   const nextBladeAngle = (state.bladeAngle + clampedDt * 4.5) % (Math.PI * 2);
 
+  // 1. Move Player
   const inputLen = Math.hypot(inputDir.x, inputDir.y);
   const normX = inputLen > 0.01 ? inputDir.x / inputLen : 0;
   const normY = inputLen > 0.01 ? inputDir.y / inputLen : 0;
@@ -394,14 +548,15 @@ function stepSurvivalGame(state, inputDir, dt, rng = Math.random) {
   const facingX = inputLen > 0.01 ? normX : state.player.facingX;
   const facingY = inputLen > 0.01 ? normY : state.player.facingY;
 
+  // 2. Spawn Enemies
   let nextSpawnTimer = state.spawnTimer - clampedDt;
-  const spawnedEnemies = [];
+  const spawnedEnemies                  = [];
   if (nextSpawnTimer <= 0 && state.enemies.length < 45) {
     const spawnInterval = Math.max(0.35, 1.4 - (nextWave - 1) * 0.12);
     nextSpawnTimer = spawnInterval;
 
     const r = rng();
-    const kind =
+    const kind            =
       nextWave >= 3 && r < 0.09
         ? 'boss'
         : nextWave >= 2 && r < 0.3
@@ -412,7 +567,8 @@ function stepSurvivalGame(state, inputDir, dt, rng = Math.random) {
     spawnedEnemies.push(spawnEnemy(state, kind, state.enemies.length, rng));
   }
 
-  const newProjectiles = [];
+  // 3. Fire Weapons (with Level 4 Evolution mechanics!)
+  const newProjectiles               = [];
   let workingEnemies = [...state.enemies, ...spawnedEnemies];
 
   const updatedWeapons = state.player.weapons.map((w) => {
@@ -422,7 +578,7 @@ function stepSurvivalGame(state, inputDir, dt, rng = Math.random) {
     }
 
     if (w.id === 'fireball') {
-      let nearest = null;
+      let nearest                       = null;
       let bestDist = w.range;
       for (const e of workingEnemies) {
         const d = Math.hypot(e.x - nextPlayerX, e.y - nextPlayerY);
@@ -511,7 +667,8 @@ function stepSurvivalGame(state, inputDir, dt, rng = Math.random) {
     return { ...w, timer: w.cooldown };
   });
 
-  const activeProjectiles = [];
+  // 4. Advance Player Projectiles
+  const activeProjectiles               = [];
   for (const p of [...state.projectiles, ...newProjectiles]) {
     const nx = p.x + p.vx * clampedDt;
     const ny = p.y + p.vy * clampedDt;
@@ -540,12 +697,13 @@ function stepSurvivalGame(state, inputDir, dt, rng = Math.random) {
     }
   }
 
+  // 5. Move Surviving Enemies, Boss Radial Attacks, Collect Kills & Drop XP Gems
   let addedKills = 0;
   const goldBonusMult = 1 + state.meta.greedRank * 0.25;
   let addedGold = 0;
-  const droppedGems = [];
-  const survivingEnemies = [];
-  const newEnemyProjectiles = [];
+  const droppedGems          = [];
+  const survivingEnemies                  = [];
+  const newEnemyProjectiles                    = [];
   let playerHp = state.player.hp;
   let nextInvuln = Math.max(0, state.player.invulnTimer - clampedDt);
 
@@ -578,6 +736,7 @@ function stepSurvivalGame(state, inputDir, dt, rng = Math.random) {
       const st = (e.shootTimer ?? 2.0) - clampedDt;
       if (st <= 0) {
         nextShootTimer = 2.4;
+        // Fire 6 radial boss projectiles
         for (let i = 0; i < 6; i++) {
           const orbAngle = angle + (i * Math.PI * 2) / 6;
           const orbSpeed = 125;
@@ -605,7 +764,8 @@ function stepSurvivalGame(state, inputDir, dt, rng = Math.random) {
     });
   }
 
-  const activeEnemyProjectiles = [];
+  // 5b. Advance Enemy Projectiles & Check Hit on Player
+  const activeEnemyProjectiles                    = [];
   for (const ep of [...state.enemyProjectiles, ...newEnemyProjectiles]) {
     const nx = ep.x + ep.vx * clampedDt;
     const ny = ep.y + ep.vy * clampedDt;
@@ -629,8 +789,9 @@ function stepSurvivalGame(state, inputDir, dt, rng = Math.random) {
     });
   }
 
+  // 6. Attract & Collect XP Gems
   let nextXp = state.player.xp;
-  const remainingGems = [];
+  const remainingGems          = [];
 
   for (const g of [...state.gems, ...droppedGems]) {
     const dist = Math.hypot(nextPlayerX - g.x, nextPlayerY - g.y);
@@ -654,6 +815,7 @@ function stepSurvivalGame(state, inputDir, dt, rng = Math.random) {
 
   const totalRunGold = state.gold + addedGold;
 
+  // 7. Check Game Over (bank run Gold into MetaProgression!) or Level Up
   if (playerHp <= 0) {
     return {
       ...state,
@@ -681,8 +843,8 @@ function stepSurvivalGame(state, inputDir, dt, rng = Math.random) {
 
   let nextLevel = state.player.level;
   let nextXpToNext = state.player.xpToNext;
-  let nextMode = 'playing';
-  let upgradeChoices = [];
+  let nextMode                        = 'playing';
+  let upgradeChoices                           = [];
 
   if (nextXp >= nextXpToNext) {
     nextXp -= nextXpToNext;
@@ -724,14 +886,18 @@ function stepSurvivalGame(state, inputDir, dt, rng = Math.random) {
   };
 }
 
-class SurvivalAudio {
-  ctx = null;
-  muted = false;
 
-  ensureContext() {
+// --- src/client/audio.ts ---
+class SurvivalAudio {
+          ctx                      = null;
+         muted = false;
+
+          ensureContext()                      {
     if (this.muted || typeof window === 'undefined') return null;
     if (!this.ctx) {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const AudioCtx =
+        window.AudioContext ||
+        (window                                                          ).webkitAudioContext;
       if (AudioCtx) {
         this.ctx = new AudioCtx();
       }
@@ -742,7 +908,13 @@ class SurvivalAudio {
     return this.ctx;
   }
 
-  playTone(freq, durationMs, type = 'square', delayMs = 0, volume = 0.05) {
+          playTone(
+    freq        ,
+    durationMs        ,
+    type                 = 'square',
+    delayMs = 0,
+    volume = 0.05
+  )       {
     const ctx = this.ensureContext();
     if (!ctx) return;
 
@@ -763,37 +935,40 @@ class SurvivalAudio {
     osc.stop(startTime + durationMs / 1000);
   }
 
-  playShoot() {
+         playShoot()       {
     this.playTone(460, 45, 'triangle', 0, 0.035);
   }
 
-  playGemPickup() {
+         playGemPickup()       {
     this.playTone(784, 55, 'sine', 0, 0.045);
     this.playTone(1046.5, 65, 'sine', 45, 0.045);
   }
 
-  playDash() {
+         playDash()       {
     this.playTone(280, 60, 'sawtooth', 0, 0.05);
     this.playTone(520, 80, 'triangle', 45, 0.05);
   }
 
-  playLevelUp() {
+         playLevelUp()       {
     const notes = [523.25, 659.25, 783.99, 1046.5];
     notes.forEach((n, idx) => {
       this.playTone(n, 110, 'square', idx * 85, 0.07);
     });
   }
 }
-
 const soundFX = new SurvivalAudio();
+
+
+// --- src/client/main.ts ---
+
 
 const META_STORAGE_KEY = 'pocket_survivors_meta_v1';
 
-function loadMeta() {
+function loadMeta()                  {
   try {
     const raw = localStorage.getItem(META_STORAGE_KEY);
     if (!raw) return createDefaultMeta();
-    const parsed = JSON.parse(raw);
+    const parsed = JSON.parse(raw)                   ;
     if (parsed && typeof parsed.bankedGold === 'number') {
       return parsed;
     }
@@ -803,7 +978,7 @@ function loadMeta() {
   return createDefaultMeta();
 }
 
-function saveMeta(meta) {
+function saveMeta(meta                 )       {
   try {
     localStorage.setItem(META_STORAGE_KEY, JSON.stringify(meta));
   } catch {
@@ -812,15 +987,17 @@ function saveMeta(meta) {
 }
 
 class PocketSurvivorsApp {
-  state = createInitialSurvivalState(loadMeta());
-  canvas;
-  ctx;
-  keysDown = new Set();
-  dpadVector = { x: 0, y: 0 };
-  lastTimeMs = performance.now();
+          state                = createInitialSurvivalState(loadMeta());
+          canvas                   ;
+          ctx                          ;
+
+          keysDown = new Set        ();
+          dpadVector = { x: 0, y: 0 };
+          lastTimeMs = performance.now();
+          paused = false;
 
   constructor() {
-    const canvasEl = document.getElementById('game-canvas');
+    const canvasEl = document.getElementById('game-canvas')                            ;
     if (!canvasEl) throw new Error('Missing #game-canvas');
     this.canvas = canvasEl;
     const context = this.canvas.getContext('2d');
@@ -833,7 +1010,7 @@ class PocketSurvivorsApp {
     requestAnimationFrame((t) => this.loop(t));
   }
 
-  getInputVector() {
+          getInputVector()                           {
     let kx = 0;
     let ky = 0;
     if (this.keysDown.has('arrowup') || this.keysDown.has('w')) ky -= 1;
@@ -847,7 +1024,7 @@ class PocketSurvivorsApp {
     };
   }
 
-  bindInputs() {
+          bindInputs()       {
     window.addEventListener('keydown', (e) => {
       const key = e.key.toLowerCase();
       if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'w', 'a', 's', 'd'].includes(key)) {
@@ -856,6 +1033,13 @@ class PocketSurvivorsApp {
       } else if (key === ' ' || key === 'z' || key === 'enter') {
         e.preventDefault();
         this.handleActionA();
+      } else if (key === 'p' || key === 'escape') {
+        this.setPaused(!this.paused);
+      } else if (/^[1-9]$/.test(key)) {
+        // Number keys press the buttons shown under the screen, in order.
+        document
+          .querySelectorAll                   ('#context-panel .battle-grid button')
+          [Number(key) - 1]?.click();
       }
     });
 
@@ -863,10 +1047,16 @@ class PocketSurvivorsApp {
       this.keysDown.delete(e.key.toLowerCase());
     });
 
-    const bindDpad = (id, dx, dy) => {
+    // Leaving the game pauses it, and no key stays held down.
+    window.addEventListener('blur', () => this.setPaused(true));
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) this.setPaused(true);
+    });
+
+    const bindDpad = (id        , dx        , dy        ) => {
       const btn = document.getElementById(id);
       if (!btn) return;
-      const start = (ev) => {
+      const start = (ev       ) => {
         ev.preventDefault();
         this.dpadVector = { x: dx, y: dy };
       };
@@ -895,15 +1085,24 @@ class PocketSurvivorsApp {
       e.preventDefault();
       if (this.state.mode === 'game_over') {
         this.restartGame();
+      } else {
+        this.setPaused(!this.paused);
       }
     });
 
     document.getElementById('btn-mute')?.addEventListener('click', (e) => {
       soundFX.muted = !soundFX.muted;
-      e.currentTarget.textContent = soundFX.muted ? '🔇 Muted' : '🔊 SFX On';
+      (e.currentTarget               ).textContent = soundFX.muted ? '🔇 Muted' : '🔊 SFX On';
     });
 
     document.getElementById('btn-reset')?.addEventListener('click', () => {
+      // The gold from a finished run is already banked
+      if (this.state.mode === 'game_over') {
+        this.restartGame();
+        return;
+      }
+      this.paused = false;
+      // Bank current run gold when manually restarting
       const banked = {
         ...this.state.meta,
         bankedGold: this.state.meta.bankedGold + this.state.gold,
@@ -919,7 +1118,17 @@ class PocketSurvivorsApp {
     });
   }
 
-  handleActionA() {
+          setPaused(paused         )       {
+    this.keysDown.clear();
+    this.dpadVector = { x: 0, y: 0 };
+    if (this.state.mode === 'playing') this.paused = paused;
+  }
+
+          handleActionA()       {
+    if (this.paused) {
+      this.setPaused(false);
+      return;
+    }
     if (this.state.mode === 'playing') {
       if (this.state.player.dashCooldown <= 0) {
         soundFX.playDash();
@@ -932,13 +1141,13 @@ class PocketSurvivorsApp {
     }
   }
 
-  selectUpgrade(id) {
+          selectUpgrade(id        )       {
     this.state = applyUpgradeChoice(this.state, id);
     this.renderContextPanel();
     this.updateHud();
   }
 
-  handleMetaPurchase(key) {
+          handleMetaPurchase(key                )       {
     const updatedMeta = buyMetaUpgrade(this.state.meta, key);
     if (updatedMeta.bankedGold !== this.state.meta.bankedGold) {
       soundFX.playLevelUp();
@@ -952,14 +1161,14 @@ class PocketSurvivorsApp {
     }
   }
 
-  restartGame() {
+          restartGame()       {
     saveMeta(this.state.meta);
     this.state = createInitialSurvivalState(this.state.meta);
     this.renderContextPanel();
     this.updateHud();
   }
 
-  updateHud() {
+          updateHud()       {
     const p = this.state.player;
     const hudLeft = document.getElementById('hud-party');
     const hudRight = document.getElementById('hud-items');
@@ -968,12 +1177,12 @@ class PocketSurvivorsApp {
     }
     if (hudRight) {
       hudRight.textContent = `HP ${p.hp}/${p.maxHp} | Kills:${this.state.kills} | Bank:$${
-        this.state.meta.bankedGold + (this.state.mode === 'playing' ? this.state.gold : 0)
+        this.state.meta.bankedGold + (this.state.mode === 'game_over' ? 0 : this.state.gold)
       }`;
     }
   }
 
-  renderContextPanel() {
+          renderContextPanel()       {
     const panel = document.getElementById('context-panel');
     if (!panel) return;
     panel.innerHTML = '';
@@ -1001,7 +1210,7 @@ class PocketSurvivorsApp {
       panel.appendChild(wrap);
       wrap.querySelectorAll('button[data-upg]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const id = btn.dataset.upg;
+          const id = (btn               ).dataset.upg;
           if (id) this.selectUpgrade(id);
         });
       });
@@ -1054,7 +1263,7 @@ class PocketSurvivorsApp {
       panel.appendChild(box);
       box.querySelectorAll('button[data-meta]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const key = btn.dataset.meta;
+          const key = (btn               ).dataset.meta                              ;
           if (key) this.handleMetaPurchase(key);
         });
       });
@@ -1085,11 +1294,11 @@ class PocketSurvivorsApp {
     panel.appendChild(bar);
   }
 
-  loop(timeMs) {
+          loop(timeMs        )       {
     const dt = (timeMs - this.lastTimeMs) / 1000;
     this.lastTimeMs = timeMs;
 
-    if (this.state.mode === 'playing') {
+    if (this.state.mode === 'playing' && !this.paused) {
       const prevMode = this.state.mode;
       const prevProjCount = this.state.projectiles.length;
       const prevXp = this.state.player.xp;
@@ -1117,7 +1326,7 @@ class PocketSurvivorsApp {
     requestAnimationFrame((t) => this.loop(t));
   }
 
-  drawArena(timeMs) {
+          drawArena(timeMs        )       {
     const { width, height } = this.canvas;
     const p = this.state.player;
     this.ctx.clearRect(0, 0, width, height);
@@ -1149,6 +1358,7 @@ class PocketSurvivorsApp {
     this.ctx.lineWidth = 3;
     this.ctx.strokeRect(2, 2, this.state.arenaWidth - 4, this.state.arenaHeight - 4);
 
+    // Draw Volt Aura / Thunder Sanctuary
     const voltAura = p.weapons.find((w) => w.id === 'volt_aura');
     if (voltAura) {
       const pulse = 0.2 + 0.15 * Math.sin(timeMs / 120);
@@ -1165,6 +1375,7 @@ class PocketSurvivorsApp {
       this.ctx.stroke();
     }
 
+    // Draw Aqua Orbiters / Maelstrom Vortex
     const aquaBlades = p.weapons.find((w) => w.id === 'aqua_blades');
     if (aquaBlades) {
       const bladeCount = aquaBlades.evolved ? 6 : 2 + Math.min(3, aquaBlades.level - 1);
@@ -1179,6 +1390,7 @@ class PocketSurvivorsApp {
       }
     }
 
+    // Draw XP Gems
     for (const g of this.state.gems) {
       this.ctx.fillStyle = g.color;
       this.ctx.beginPath();
@@ -1186,6 +1398,7 @@ class PocketSurvivorsApp {
       this.ctx.fill();
     }
 
+    // Draw Player Projectiles
     for (const proj of this.state.projectiles) {
       this.ctx.fillStyle = proj.color;
       this.ctx.beginPath();
@@ -1193,6 +1406,7 @@ class PocketSurvivorsApp {
       this.ctx.fill();
     }
 
+    // Draw Boss Enemy Projectiles
     for (const ep of this.state.enemyProjectiles) {
       this.ctx.fillStyle = '#f43f5e';
       this.ctx.beginPath();
@@ -1203,6 +1417,7 @@ class PocketSurvivorsApp {
       this.ctx.stroke();
     }
 
+    // Draw Enemies
     for (const e of this.state.enemies) {
       this.ctx.fillStyle = e.color;
       this.ctx.beginPath();
@@ -1216,6 +1431,7 @@ class PocketSurvivorsApp {
       this.ctx.fillRect(e.x - 4, e.y - 3, 2, 3);
       this.ctx.fillRect(e.x + 2, e.y - 3, 2, 3);
 
+      // Boss HP Bar
       if (e.kind === 'boss') {
         const bRatio = Math.max(0, e.hp / e.maxHp);
         this.ctx.fillStyle = '#0f172a';
@@ -1225,6 +1441,7 @@ class PocketSurvivorsApp {
       }
     }
 
+    // Draw Player Hero
     this.ctx.fillStyle = p.dashActiveTimer > 0 ? '#fde047' : '#3b82f6';
     this.ctx.beginPath();
     this.ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
@@ -1248,6 +1465,18 @@ class PocketSurvivorsApp {
     const dashText =
       p.dashCooldown <= 0 ? 'DASH: READY (A)' : `DASH: ${p.dashCooldown.toFixed(1)}s`;
     this.ctx.fillText(dashText, 12, 21);
+
+    if (this.paused) {
+      this.ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+      this.ctx.fillRect(0, 0, width, height);
+      this.ctx.fillStyle = '#fde047';
+      this.ctx.textAlign = 'center';
+      this.ctx.font = 'bold 20px monospace';
+      this.ctx.fillText('PAUSED', width / 2, height / 2);
+      this.ctx.font = '11px monospace';
+      this.ctx.fillText('Press A to carry on', width / 2, height / 2 + 20);
+      this.ctx.textAlign = 'left';
+    }
   }
 }
 

@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node ./serve.ts",
+    "build": "node ./scripts/build.ts",
     "test": "node --test ./games/pocket-monsters/tests/engine.test.ts ./games/pocket-survivors/tests/survival.test.ts"
   }
 }

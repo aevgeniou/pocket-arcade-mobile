@@ -112,6 +112,7 @@ export interface GameState {
   readonly playerDir: Direction;
   readonly stepCount: number;
   readonly party: readonly MonsterInstance[];
+  readonly box: readonly MonsterInstance[]; // caught while the party was full
   readonly monsterBalls: number;
   readonly potions: number;
   readonly gold: number;

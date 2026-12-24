@@ -63,6 +63,8 @@ export const WEAPON_CATALOG: Record<
   },
 };
 
+const BASE_SPEED = 115;
+
 const ALL_UPGRADES: readonly UpgradeOption[] = [
   {
     id: 'fireball',
@@ -179,7 +181,7 @@ export function createInitialSurvivalState(
   const arenaWidth = 640;
   const arenaHeight = 480;
   const maxHp = 100 + meta.healthRank * 25;
-  const speed = Math.round(115 * (1 + meta.speedRank * 0.12));
+  const speed = Math.round(BASE_SPEED * (1 + meta.speedRank * 0.12));
   const magnetRadius = Math.round(68 * (1 + meta.greedRank * 0.25));
   const dmgMult = 1 + meta.damageRank * 0.15;
 
@@ -230,7 +232,7 @@ export function triggerDash(state: SurvivalState): SurvivalState {
     player: {
       ...state.player,
       dashActiveTimer: 0.22,
-      dashCooldown: 2.2,
+      dashCooldown: (2.2 * BASE_SPEED) / state.player.speed, // faster boots, faster dash
       invulnTimer: 0.3,
     },
   };
