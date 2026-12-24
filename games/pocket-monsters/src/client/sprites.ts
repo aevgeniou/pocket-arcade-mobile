@@ -196,7 +196,7 @@ export function drawMonsterSprite(
 ): void {
   const bob = Math.sin(timeMs / 260) * 3;
   const y = cy + bob;
-  const isEvolved = ['pyroclaw', 'hydroray', 'floravine', 'raijolt'].includes(
+  const isEvolved = ['pyroclaw', 'hydroray', 'floravine', 'stormtail'].includes(
     monster.speciesId
   );
   const scale = isEvolved ? 1.15 : 1.0;
@@ -224,7 +224,7 @@ export function drawMonsterSprite(
     ctx.beginPath();
     ctx.ellipse(0, -radius * 0.95, radius * 0.45, radius * 0.22, -0.4, 0, Math.PI * 2);
     ctx.fill();
-  } else if (monster.speciesId === 'voltmouse' || monster.speciesId === 'raijolt') {
+  } else if (monster.speciesId === 'voltmouse' || monster.speciesId === 'stormtail') {
     ctx.fillStyle = '#facc15';
     ctx.fillRect(-radius * 0.65, -radius * 1.15, radius * 0.28, radius * 0.6);
     ctx.fillRect(radius * 0.35, -radius * 1.15, radius * 0.28, radius * 0.6);

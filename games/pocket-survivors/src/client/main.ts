@@ -42,6 +42,7 @@ class PocketSurvivorsApp {
   private keysDown = new Set<string>();
   private dpadVector = { x: 0, y: 0 };
   private lastTimeMs = performance.now();
+  private paused = false;
 
   constructor() {
     const canvasEl = document.getElementById('game-canvas') as HTMLCanvasElement | null;
@@ -80,11 +81,24 @@ class PocketSurvivorsApp {
       } else if (key === ' ' || key === 'z' || key === 'enter') {
         e.preventDefault();
         this.handleActionA();
+      } else if (key === 'p' || key === 'escape') {
+        this.setPaused(!this.paused);
+      } else if (/^[1-9]$/.test(key)) {
+        // Number keys press the buttons shown under the screen, in order.
+        document
+          .querySelectorAll<HTMLButtonElement>('#context-panel .battle-grid button')
+          [Number(key) - 1]?.click();
       }
     });
 
     window.addEventListener('keyup', (e) => {
       this.keysDown.delete(e.key.toLowerCase());
+    });
+
+    // Leaving the game pauses it, and no key stays held down.
+    window.addEventListener('blur', () => this.setPaused(true));
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) this.setPaused(true);
     });
 
     const bindDpad = (id: string, dx: number, dy: number) => {
@@ -119,6 +133,8 @@ class PocketSurvivorsApp {
       e.preventDefault();
       if (this.state.mode === 'game_over') {
         this.restartGame();
+      } else {
+        this.setPaused(!this.paused);
       }
     });
 
@@ -128,6 +144,12 @@ class PocketSurvivorsApp {
     });
 
     document.getElementById('btn-reset')?.addEventListener('click', () => {
+      // The gold from a finished run is already banked
+      if (this.state.mode === 'game_over') {
+        this.restartGame();
+        return;
+      }
+      this.paused = false;
       // Bank current run gold when manually restarting
       const banked = {
         ...this.state.meta,
@@ -144,7 +166,17 @@ class PocketSurvivorsApp {
     });
   }
 
+  private setPaused(paused: boolean): void {
+    this.keysDown.clear();
+    this.dpadVector = { x: 0, y: 0 };
+    if (this.state.mode === 'playing') this.paused = paused;
+  }
+
   private handleActionA(): void {
+    if (this.paused) {
+      this.setPaused(false);
+      return;
+    }
     if (this.state.mode === 'playing') {
       if (this.state.player.dashCooldown <= 0) {
         soundFX.playDash();
@@ -193,7 +225,7 @@ class PocketSurvivorsApp {
     }
     if (hudRight) {
       hudRight.textContent = `HP ${p.hp}/${p.maxHp} | Kills:${this.state.kills} | Bank:$${
-        this.state.meta.bankedGold + (this.state.mode === 'playing' ? this.state.gold : 0)
+        this.state.meta.bankedGold + (this.state.mode === 'game_over' ? 0 : this.state.gold)
       }`;
     }
   }
@@ -314,7 +346,7 @@ class PocketSurvivorsApp {
     const dt = (timeMs - this.lastTimeMs) / 1000;
     this.lastTimeMs = timeMs;
 
-    if (this.state.mode === 'playing') {
+    if (this.state.mode === 'playing' && !this.paused) {
       const prevMode = this.state.mode;
       const prevProjCount = this.state.projectiles.length;
       const prevXp = this.state.player.xp;
@@ -481,6 +513,18 @@ class PocketSurvivorsApp {
     const dashText =
       p.dashCooldown <= 0 ? 'DASH: READY (A)' : `DASH: ${p.dashCooldown.toFixed(1)}s`;
     this.ctx.fillText(dashText, 12, 21);
+
+    if (this.paused) {
+      this.ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+      this.ctx.fillRect(0, 0, width, height);
+      this.ctx.fillStyle = '#fde047';
+      this.ctx.textAlign = 'center';
+      this.ctx.font = 'bold 20px monospace';
+      this.ctx.fillText('PAUSED', width / 2, height / 2);
+      this.ctx.font = '11px monospace';
+      this.ctx.fillText('Press A to carry on', width / 2, height / 2 + 20);
+      this.ctx.textAlign = 'left';
+    }
   }
 }
 

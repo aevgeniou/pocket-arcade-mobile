@@ -198,4 +198,11 @@ describe('Pocket Survivors Core Engine & Meta-Progression (TDD)', () => {
     const defaultRun = createInitialSurvivalState();
     assert.ok(boostedRun.player.maxHp > defaultRun.player.maxHp);
   });
+
+  it('faster boots recharge the dash sooner', () => {
+    const run = createInitialSurvivalState();
+    const quick = triggerDash({ ...run, player: { ...run.player, speed: run.player.speed * 2 } });
+    assert.equal(triggerDash(run).player.dashCooldown, 2.2);
+    assert.equal(quick.player.dashCooldown, 1.1);
+  });
 });

@@ -4,7 +4,9 @@ import {
   createInitialGameState,
   DEFAULT_MAP,
   interactAhead,
+  migrateSave,
   movePlayer,
+  takeFromBox,
 } from '../core/map.ts';
 import {
   attemptCatchMonster,
@@ -26,7 +28,7 @@ function loadSavedState(): GameState {
     if (!raw) return createInitialGameState();
     const parsed = JSON.parse(raw) as GameState;
     if (parsed && parsed.party && parsed.playerPos && typeof parsed.gold === 'number') {
-      return parsed;
+      return migrateSave(parsed);
     }
   } catch {
     // Ignore storage errors
@@ -51,6 +53,8 @@ class PocketMonstersApp {
   private renderY = this.state.playerPos.y;
   private isInterpolating = false;
   private hitFlashUntil = 0;
+  private boxOpen = false;
+  private boxPick: number | null = null;
 
   constructor() {
     const canvasEl = document.getElementById('game-canvas') as HTMLCanvasElement | null;
@@ -73,6 +77,7 @@ class PocketMonstersApp {
   private setState(next: GameState): void {
     const prevMode = this.state.mode;
     this.state = next;
+    if (next.mode !== 'overworld') this.boxOpen = false;
     saveState(this.state);
     this.updateHud();
 
@@ -134,6 +139,10 @@ class PocketMonstersApp {
   }
 
   public handleActionB(): void {
+    if (this.boxOpen) {
+      this.toggleBox(false);
+      return;
+    }
     if (this.state.mode === 'dialogue' || this.state.mode === 'shop') {
       this.setState({
         ...this.state,
@@ -153,6 +162,54 @@ class PocketMonstersApp {
     }
   }
 
+  private toggleBox(open: boolean): void {
+    this.boxOpen = open;
+    this.boxPick = null;
+    this.renderActionPanel();
+  }
+
+  private renderBox(panel: HTMLElement): void {
+    const choosing = this.boxPick === null ? this.state.box : this.state.party;
+    const wrap = document.createElement('div');
+    wrap.className = 'battle-controls';
+    wrap.innerHTML = `
+      <div style="font-size:12px;margin-bottom:6px;color:#fde047;">${
+        this.boxPick === null
+          ? 'Your Box: pick a monster to take'
+          : `Swap ${this.state.box[this.boxPick]!.name} with who?`
+      }</div>
+      <div class="battle-grid" style="max-height:190px;overflow-y:auto;">
+        ${choosing
+          .map(
+            (m, idx) => `
+          <button class="action-btn move-btn" data-pick="${idx}">
+            <strong>${m.name} (Lv.${m.level})</strong>
+            <small>${m.type} • HP ${m.currentHp}/${m.maxHp}</small>
+          </button>
+        `
+          )
+          .join('')}
+        <button class="action-btn back-btn" id="close-box">← Close (B)</button>
+      </div>
+    `;
+    panel.appendChild(wrap);
+    wrap.querySelectorAll('button[data-pick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number((btn as HTMLElement).dataset.pick);
+        if (this.boxPick === null && this.state.party.length >= 6) {
+          this.boxPick = idx;
+        } else {
+          soundFX.playHeal();
+          this.setState(takeFromBox(this.state, this.boxPick ?? idx, idx));
+          this.boxPick = null;
+          this.boxOpen = this.state.box.length > 0;
+        }
+        this.renderActionPanel();
+      });
+    });
+    wrap.querySelector('#close-box')?.addEventListener('click', () => this.toggleBox(false));
+  }
+
   private setBattlePhase(phase: NonNullable<GameState['battle']>['phase']): void {
     if (!this.state.battle) return;
     this.setState({
@@ -164,12 +221,19 @@ class PocketMonstersApp {
     });
   }
 
+  private buy(item: 'ball' | 'potion'): void {
+    const next = buyShopItem(this.state, item);
+    if (next.gold < this.state.gold) soundFX.playHeal();
+    else soundFX.playBump();
+    this.setState(next);
+  }
+
   private updateHud(): void {
     const hudParty = document.getElementById('hud-party');
     const hudItems = document.getElementById('hud-items');
     if (hudParty) {
       const healthyCount = this.state.party.filter((m) => m.currentHp > 0).length;
-      hudParty.textContent = `Party:${healthyCount}/${this.state.party.length} | Dex:${this.state.caughtCount} | 🏆:${this.state.badges}`;
+      hudParty.textContent = `Party:${healthyCount}/${this.state.party.length} | Caught:${this.state.caughtCount} | 🏆:${this.state.badges}`;
     }
     if (hudItems) {
       hudItems.textContent = `$${this.state.gold} | Balls:${this.state.monsterBalls} | Potions:${this.state.potions}`;
@@ -196,12 +260,10 @@ class PocketMonstersApp {
       `;
       panel.appendChild(shopBox);
       document.getElementById('buy-ball-btn')?.addEventListener('click', () => {
-        soundFX.playHeal();
-        this.setState(buyShopItem(this.state, 'ball'));
+        this.buy('ball');
       });
       document.getElementById('buy-potion-btn')?.addEventListener('click', () => {
-        soundFX.playHeal();
-        this.setState(buyShopItem(this.state, 'potion'));
+        this.buy('potion');
       });
       document.getElementById('close-shop-btn')?.addEventListener('click', () => {
         this.handleActionB();
@@ -220,6 +282,11 @@ class PocketMonstersApp {
       document.getElementById('dialogue-ok-btn')?.addEventListener('click', () => {
         this.handleActionA();
       });
+      return;
+    }
+
+    if (this.state.mode === 'overworld' && this.boxOpen) {
+      this.renderBox(panel);
       return;
     }
 
@@ -244,8 +311,14 @@ class PocketMonstersApp {
             )
             .join('')}
         </div>
+        ${
+          this.state.box.length > 0
+            ? `<button class="action-btn back-btn full-width" style="margin-top:6px" id="open-box">📦 Box (${this.state.box.length})</button>`
+            : ''
+        }
       `;
       panel.appendChild(info);
+      info.querySelector('#open-box')?.addEventListener('click', () => this.toggleBox(true));
       return;
     }
 
@@ -279,8 +352,10 @@ class PocketMonstersApp {
               this.setState(next);
             }
             if (cmd === 'potion') {
-              soundFX.playHeal();
-              this.setState(usePotionInBattle(this.state));
+              const next = usePotionInBattle(this.state);
+              if (next.potions < this.state.potions) soundFX.playHeal();
+              else soundFX.playBump();
+              this.setState(next);
             }
             if (cmd === 'party') this.setBattlePhase('party_select');
             if (cmd === 'run') this.setState(fleeBattle(this.state));
@@ -379,6 +454,11 @@ class PocketMonstersApp {
       } else if (key === 'escape' || key === 'x' || key === 'backspace') {
         e.preventDefault();
         this.handleActionB();
+      } else if (/^[1-9]$/.test(key)) {
+        // Number keys press the buttons shown under the screen, in order.
+        document
+          .querySelectorAll<HTMLButtonElement>('#context-panel .battle-grid button')
+          [Number(key) - 1]?.click();
       }
     });
 
@@ -427,12 +507,27 @@ class PocketMonstersApp {
       (e.currentTarget as HTMLElement).textContent = soundFX.muted ? '🔇 Muted' : '🔊 SFX On';
     });
 
-    document.getElementById('btn-reset')?.addEventListener('click', () => {
+    document.getElementById('btn-reset')?.addEventListener('click', (e) => {
+      // Wiping the save takes a second tap.
+      const btn = e.currentTarget as HTMLElement;
+      if (!btn.dataset.sure) {
+        const label = btn.textContent;
+        btn.dataset.sure = '1';
+        btn.textContent = 'Erase save?';
+        setTimeout(() => {
+          delete btn.dataset.sure;
+          btn.textContent = label;
+        }, 3000);
+        return;
+      }
+      delete btn.dataset.sure;
+      this.boxOpen = false;
       localStorage.removeItem(STORAGE_KEY);
       const fresh = createInitialGameState();
       this.renderX = fresh.playerPos.x;
       this.renderY = fresh.playerPos.y;
       this.setState(fresh);
+      this.renderActionPanel();
     });
   }
 
@@ -595,9 +690,8 @@ class PocketMonstersApp {
 
     this.ctx.fillStyle = '#f8fafc';
     this.ctx.font = '11px monospace';
-    const recentLogs = battle.log.slice(-2);
-    recentLogs.forEach((line, idx) => {
-      this.ctx.fillText(line.slice(0, 48), 14, logY + 23 + idx * 20);
+    battle.log.slice(-4).forEach((line, idx) => {
+      this.ctx.fillText(line, 14, logY + 14 + idx * 14, width - 28);
     });
   }
 }

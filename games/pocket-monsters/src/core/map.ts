@@ -1,4 +1,4 @@
-import type { Direction, GameState, Position, TileType, WorldMap } from './types.ts';
+import type { Direction, GameState, MonsterInstance, Position, TileType, WorldMap } from './types.ts';
 import { createMonster, healMonster } from './monsters.ts';
 
 // Legend:
@@ -46,7 +46,7 @@ export const DEFAULT_MAP: WorldMap = {
     {
       x: 8,
       y: 5,
-      text: 'SUNLEAF TOWN: Pink Pad = Free Heal | Blue Pad (East) = Monster Mart | Gym Leader Blaze (West)!',
+      text: 'SUNLEAF TOWN: Pink Pad = Free Heal | Blue Pad (East) = Monster Mart | Arena Champion Blaze (West)!',
     },
     {
       x: 3,
@@ -56,7 +56,7 @@ export const DEFAULT_MAP: WorldMap = {
     {
       x: 13,
       y: 8,
-      text: 'TRAINER TIP: Defeat wild monsters to earn Gold ($) and challenge Gym Leader Blaze!',
+      text: 'TRAINER TIP: Defeat wild monsters to earn Gold ($) and challenge Arena Champion Blaze!',
     },
   ],
 };
@@ -71,6 +71,7 @@ export function createInitialGameState(): GameState {
       createMonster('embercub', 5, 'starter-embercub'),
       createMonster('aquafin', 5, 'starter-aquafin'),
     ],
+    box: [],
     monsterBalls: 10,
     potions: 5,
     gold: 150,
@@ -78,6 +79,42 @@ export function createInitialGameState(): GameState {
     activeDialogue: null,
     battle: null,
     caughtCount: 0,
+  };
+}
+
+// Fills in what older saves lack and carries over renamed monsters.
+export function migrateSave(state: GameState): GameState {
+  const rename = (m: MonsterInstance): MonsterInstance =>
+    m.speciesId === 'raijolt' ? { ...m, speciesId: 'stormtail', name: 'Stormtail' } : m;
+  return {
+    ...state,
+    party: state.party.map(rename),
+    box: (state.box ?? []).map(rename),
+    battle: state.battle && {
+      ...state.battle,
+      wildMonster: rename(state.battle.wildMonster),
+      ...(state.battle.isGymBattle ? { trainerName: 'Arena Champion Blaze' } : {}),
+    },
+  };
+}
+
+// Trades a boxed monster for a party member, or just adds it while there is room.
+export function takeFromBox(state: GameState, boxIndex: number, partyIndex: number): GameState {
+  const incoming = state.box[boxIndex];
+  if (state.mode !== 'overworld' || !incoming) return state;
+  if (state.party.length < 6) {
+    return {
+      ...state,
+      party: [...state.party, incoming],
+      box: state.box.filter((_, i) => i !== boxIndex),
+    };
+  }
+  const outgoing = state.party[partyIndex];
+  if (!outgoing) return state;
+  return {
+    ...state,
+    party: state.party.map((m, i) => (i === partyIndex ? incoming : m)),
+    box: state.box.map((m, i) => (i === boxIndex ? outgoing : m)),
   };
 }
 
@@ -147,6 +184,7 @@ export function movePlayer(
       playerDir: dir,
       stepCount: nextStepCount,
       party: healedParty,
+      box: state.box.map(healMonster),
       activeDialogue: 'Your party was fully healed and cured of all status effects!',
     };
   }
@@ -217,7 +255,10 @@ export function interactAhead(state: GameState, map: WorldMap): GameState {
   const aheadTile = getTileAt(map, ahead);
 
   if (aheadTile === 'gym_leader') {
-    const bossMonster = createMonster('pyroclaw', 7, 'gym-pyroclaw');
+    // Rematches get harder with each win, but stay within reach of your best monster.
+    const best = Math.max(...state.party.map((m) => m.level));
+    const level = Math.max(7, Math.min(7 + state.badges * 2, best + 3));
+    const bossMonster = createMonster('pyroclaw', level, 'gym-pyroclaw');
     const firstHealthyIndex = Math.max(
       0,
       state.party.findIndex((m) => m.currentHp > 0)
@@ -231,8 +272,8 @@ export function interactAhead(state: GameState, map: WorldMap): GameState {
         activePartyIndex: firstHealthyIndex,
         phase: 'menu',
         isGymBattle: true,
-        trainerName: 'Gym Leader Blaze',
-        log: ['Gym Leader Blaze sent out Pyroclaw (Lv.7)!'],
+        trainerName: 'Arena Champion Blaze',
+        log: [`Arena Champion Blaze sent out Pyroclaw (Lv.${level})!`],
         turnCount: 1,
       },
     };
@@ -253,6 +294,7 @@ export function interactAhead(state: GameState, map: WorldMap): GameState {
       ...state,
       mode: 'dialogue',
       party: state.party.map(healMonster),
+      box: state.box.map(healMonster),
       activeDialogue: 'Your party was restored to full HP!',
     };
   }

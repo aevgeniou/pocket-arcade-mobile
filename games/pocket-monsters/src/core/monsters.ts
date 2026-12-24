@@ -221,12 +221,12 @@ export const MONSTER_DEX: Record<string, MonsterSpecies> = {
     color: '#facc15',
     accentColor: '#ef4444',
     evolveLevel: 7,
-    evolvesTo: 'raijolt',
+    evolvesTo: 'stormtail',
     moves: [MOVES.quick_strike!, MOVES.thunder_spark!, MOVES.volt_bolt!, MOVES.tackle!],
   },
-  raijolt: {
-    id: 'raijolt',
-    name: 'Raijolt',
+  stormtail: {
+    id: 'stormtail',
+    name: 'Stormtail',
     type: 'Electric',
     baseHp: 64,
     baseAttack: 82,
@@ -308,6 +308,14 @@ export function awardXp(monster: MonsterInstance, xpGain: number): {
   readonly leveledUp: boolean;
   readonly evolvedFrom?: string;
 } {
+  // One big win can be worth several levels.
+  if (monster.xp + xpGain >= monster.level * 25 + (monster.level + 1) * 25) {
+    const first = awardXp({ ...monster, xp: 0 }, monster.level * 25);
+    const rest = awardXp(first.monster, monster.xp + xpGain - monster.level * 25);
+    const evolvedFrom = first.evolvedFrom ?? rest.evolvedFrom;
+    return { monster: rest.monster, leveledUp: true, ...(evolvedFrom ? { evolvedFrom } : {}) };
+  }
+
   const xpNeeded = monster.level * 25;
   const totalXp = monster.xp + xpGain;
 

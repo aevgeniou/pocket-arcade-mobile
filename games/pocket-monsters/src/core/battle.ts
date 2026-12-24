@@ -1,4 +1,4 @@
-import type { GameState, MonsterInstance, Move } from './types.ts';
+import type { BattleState, GameState, MonsterInstance, Move } from './types.ts';
 import { awardXp, getTypeMultiplier, healMonster } from './monsters.ts';
 
 export function calculateDamage(
@@ -26,56 +26,84 @@ export function calculateDamage(
   return { damage, effectiveness };
 }
 
-function processEnemyCounterAttack(
+const STATUS_WORD = { burn: 'burned', poison: 'poisoned', paralyze: 'paralyzed' } as const;
+
+const foeName = (battle: BattleState): string =>
+  `${battle.isGymBattle ? "Blaze's" : 'Wild'} ${battle.wildMonster.name}`;
+
+const effectText = (effectiveness: 'super' | 'not_very' | 'normal'): string =>
+  effectiveness === 'super'
+    ? " It's super effective!"
+    : effectiveness === 'not_very'
+    ? " It's not very effective..."
+    : '';
+
+// Paralysis can cost a turn, and strong moves can miss.
+function whyNoHit(
+  name: string,
+  attacker: MonsterInstance,
+  move: Move,
+  rng: () => number
+): string | null {
+  if (attacker.status === 'paralyze' && rng() < 0.25) {
+    return `${name} is paralyzed! It can't move!`;
+  }
+  if (move.accuracy < 100 && rng() * 100 >= move.accuracy) {
+    return `${name} used ${move.name}, but it missed!`;
+  }
+  return null;
+}
+
+function pickEnemyMove(state: GameState, rng: () => number): Move {
+  const moves = state.battle!.wildMonster.moves;
+  return moves[Math.floor(rng() * moves.length) % moves.length]!;
+}
+
+function enemyAttack(
   state: GameState,
-  logsSoFar: readonly string[],
+  move: Move,
+  logs: string[],
   rng: () => number
 ): GameState {
-  if (!state.battle) return state;
+  const battle = state.battle!;
+  const target = state.party[battle.activePartyIndex]!;
+  const failed = whyNoHit(foeName(battle), battle.wildMonster, move, rng);
+  if (failed) {
+    logs.push(failed);
+    return state;
+  }
 
+  const { damage, effectiveness } = calculateDamage(battle.wildMonster, target, move);
+  const currentHp = Math.max(0, target.currentHp - damage);
+  logs.push(`${foeName(battle)} used ${move.name}! (-${damage} HP)${effectText(effectiveness)}`);
+
+  let status = target.status ?? null;
+  if (!status && move.statusEffect && currentHp > 0 && rng() < move.statusEffect.chance) {
+    status = move.statusEffect.type;
+    logs.push(`${target.name} was ${STATUS_WORD[status]}!`);
+  }
+  return {
+    ...state,
+    party: state.party.map((m, idx) =>
+      idx === battle.activePartyIndex ? { ...m, currentHp, status } : m
+    ),
+  };
+}
+
+function processEnemyCounterAttack(
+  state: GameState,
+  logs: readonly string[],
+  rng: () => number
+): GameState {
+  const nextLogs = [...logs];
+  return endTurn(enemyAttack(state, pickEnemyMove(state, rng), nextLogs, rng), nextLogs);
+}
+
+function endTurn(state: GameState, logs: string[]): GameState {
+  if (!state.battle) return state;
   let wild = state.battle.wildMonster;
   const activeIndex = state.battle.activePartyIndex;
-  let playerMon = state.party[activeIndex];
-  if (!playerMon || wild.currentHp <= 0) return state;
-
-  const logs = [...logsSoFar];
-
-  // Check if wild monster is paralyzed and skips turn (25% chance)
-  if (wild.status === 'paralyze' && rng() < 0.25) {
-    logs.push(`Wild ${wild.name} is paralyzed! It can't move!`);
-  } else {
-    const enemyMoves = wild.moves;
-    const chosenMove =
-      enemyMoves[Math.floor(rng() * enemyMoves.length) % enemyMoves.length] ?? enemyMoves[0]!;
-    const { damage, effectiveness } = calculateDamage(wild, playerMon, chosenMove);
-    const nextPlayerHp = Math.max(0, playerMon.currentHp - damage);
-
-    const effText =
-      effectiveness === 'super'
-        ? " It's super effective!"
-        : effectiveness === 'not_very'
-        ? " It's not very effective..."
-        : '';
-
-    logs.push(`Wild ${wild.name} used ${chosenMove.name}! (-${damage} HP)${effText}`);
-
-    let nextPlayerStatus = playerMon.status ?? null;
-    if (
-      !nextPlayerStatus &&
-      chosenMove.statusEffect &&
-      nextPlayerHp > 0 &&
-      rng() < chosenMove.statusEffect.chance
-    ) {
-      nextPlayerStatus = chosenMove.statusEffect.type;
-      logs.push(`${playerMon.name} was afflicted with ${nextPlayerStatus.toUpperCase()}!`);
-    }
-
-    playerMon = {
-      ...playerMon,
-      currentHp: nextPlayerHp,
-      status: nextPlayerStatus,
-    };
-  }
+  let playerMon = state.party[activeIndex]!;
 
   // End-of-turn Burn / Poison tick on wild monster
   if (wild.currentHp > 0 && (wild.status === 'burn' || wild.status === 'poison')) {
@@ -84,7 +112,7 @@ function processEnemyCounterAttack(
       ...wild,
       currentHp: Math.max(1, wild.currentHp - dot),
     };
-    logs.push(`Wild ${wild.name} took ${dot} ${wild.status} damage!`);
+    logs.push(`${foeName(state.battle)} took ${dot} ${wild.status} damage!`);
   }
 
   // End-of-turn Burn / Poison tick on player monster
@@ -152,24 +180,37 @@ export function executePlayerMove(
 ): GameState {
   if (state.mode !== 'battle' || !state.battle) return state;
 
-  const { wildMonster, activePartyIndex } = state.battle;
-  const playerMon = state.party[activePartyIndex];
-  if (!playerMon || playerMon.currentHp <= 0) return state;
+  const { activePartyIndex } = state.battle;
+  const starter = state.party[activePartyIndex];
+  if (!starter || starter.currentHp <= 0) return state;
 
-  const move = playerMon.moves[moveIndex] ?? playerMon.moves[0]!;
+  const move = starter.moves[moveIndex] ?? starter.moves[0]!;
+  const enemyMove = pickEnemyMove(state, rng);
+  const logs: string[] = [];
+
+  // Quick moves go first, then the faster monster; you win ties.
+  const enemyFirst =
+    (enemyMove.priority ?? 0) - (move.priority ?? 0) ||
+    state.battle.wildMonster.speed - starter.speed;
+  if (enemyFirst > 0) {
+    state = enemyAttack(state, enemyMove, logs, rng);
+    if (state.party[activePartyIndex]!.currentHp <= 0) return endTurn(state, logs);
+  }
+  const reply = (next: GameState): GameState =>
+    endTurn(enemyFirst > 0 ? next : enemyAttack(next, enemyMove, logs, rng), logs);
+
+  const battle = state.battle!;
+  const { wildMonster } = battle;
+  const playerMon = state.party[activePartyIndex]!;
+  const failed = whyNoHit(playerMon.name, playerMon, move, rng);
+  if (failed) {
+    logs.push(failed);
+    return reply({ ...state, battle: { ...battle, lastEffectiveness: 'not_very' } });
+  }
+
   const { damage, effectiveness } = calculateDamage(playerMon, wildMonster, move);
   const nextWildHp = Math.max(0, wildMonster.currentHp - damage);
-
-  const effText =
-    effectiveness === 'super'
-      ? " It's super effective!"
-      : effectiveness === 'not_very'
-      ? " It's not very effective..."
-      : '';
-
-  const logs: string[] = [
-    `${playerMon.name} used ${move.name}! (-${damage} HP)${effText}`,
-  ];
+  logs.push(`${playerMon.name} used ${move.name}! (-${damage} HP)${effectText(effectiveness)}`);
 
   // Drain healing
   let nextPlayerMon = playerMon;
@@ -177,7 +218,7 @@ export function executePlayerMove(
     const healed = Math.max(1, Math.round(damage * move.drainRatio));
     const newHp = Math.min(playerMon.maxHp, playerMon.currentHp + healed);
     nextPlayerMon = { ...playerMon, currentHp: newHp };
-    logs.push(`${playerMon.name} drained ${healed} HP!`);
+    logs.push(`${playerMon.name} drained ${newHp - playerMon.currentHp} HP!`);
   }
 
   // Inflict status effect on wild monster
@@ -189,7 +230,7 @@ export function executePlayerMove(
     rng() < move.statusEffect.chance
   ) {
     nextWildStatus = move.statusEffect.type;
-    logs.push(`Wild ${wildMonster.name} was ${nextWildStatus.toUpperCase()}ED!`);
+    logs.push(`${foeName(battle)} was ${STATUS_WORD[nextWildStatus]}!`);
   }
 
   const updatedWild: MonsterInstance = {
@@ -204,7 +245,7 @@ export function executePlayerMove(
 
   if (nextWildHp <= 0) {
     const xpGain = wildMonster.level * 22;
-    const goldGain = state.battle.isGymBattle ? 200 : wildMonster.level * 12;
+    const goldGain = battle.isGymBattle ? 200 : wildMonster.level * 12;
     const { monster: leveledMon, leveledUp, evolvedFrom } = awardXp(nextPlayerMon, xpGain);
     const updatedParty = partyWithPlayerUpdate.map((m, idx) =>
       idx === activePartyIndex ? leveledMon : m
@@ -216,23 +257,27 @@ export function executePlayerMove(
       ...(evolvedFrom
         ? [`✨ What?! ${evolvedFrom} evolved into ${leveledMon.name}!`]
         : []),
-      ...(state.battle.isGymBattle
-        ? [`🏆 Defeated ${state.battle.trainerName}! Earned the Flame Badge!`]
+      ...(battle.isGymBattle
+        ? [
+            state.badges === 0
+              ? `🏆 Defeated ${battle.trainerName}! Earned the Flame Badge!`
+              : `🏆 Beat ${battle.trainerName} again! Win #${state.badges + 1}`,
+          ]
         : []),
     ];
 
     return {
       ...state,
       gold: state.gold + goldGain,
-      badges: state.battle.isGymBattle ? state.badges + 1 : state.badges,
+      badges: battle.isGymBattle ? state.badges + 1 : state.badges,
       party: updatedParty,
       battle: {
-        ...state.battle,
+        ...battle,
         wildMonster: updatedWild,
         phase: 'victory',
         lastEffectiveness: effectiveness,
         log: victoryLogs,
-        turnCount: state.battle.turnCount + 1,
+        turnCount: battle.turnCount + 1,
       },
     };
   }
@@ -241,13 +286,13 @@ export function executePlayerMove(
     ...state,
     party: partyWithPlayerUpdate,
     battle: {
-      ...state.battle,
+      ...battle,
       wildMonster: updatedWild,
       lastEffectiveness: effectiveness,
     },
   };
 
-  return processEnemyCounterAttack(intermediateState, logs, rng);
+  return reply(intermediateState);
 }
 
 export function attemptCatchMonster(
@@ -292,19 +337,19 @@ export function attemptCatchMonster(
       ...wildMonster,
       uid: `caught-${wildMonster.speciesId}-${Date.now()}`,
     };
-    const nextParty =
-      state.party.length < 6 ? [...state.party, caughtInstance] : state.party;
+    const hasRoom = state.party.length < 6;
     const storageMsg =
-      state.party.length < 6
+      hasRoom
         ? `${wildMonster.name} joined your party!`
-        : `${wildMonster.name} was sent to your storage box!`;
+        : `${wildMonster.name} was sent to your Box!`;
 
     return {
       ...state,
       monsterBalls: remainingBalls,
       caughtCount: state.caughtCount + 1,
       gold: state.gold + 25,
-      party: nextParty,
+      party: hasRoom ? [...state.party, caughtInstance] : state.party,
+      box: hasRoom ? state.box : [...state.box, caughtInstance],
       battle: {
         ...state.battle,
         phase: 'caught',
@@ -352,6 +397,17 @@ export function usePotionInBattle(
   const activeIdx = state.battle.activePartyIndex;
   const playerMon = state.party[activeIdx];
   if (!playerMon) return state;
+
+  if (playerMon.currentHp >= playerMon.maxHp && !playerMon.status) {
+    return {
+      ...state,
+      battle: {
+        ...state.battle,
+        phase: 'menu',
+        log: [`${playerMon.name} is already in top shape!`],
+      },
+    };
+  }
 
   const healAmount = 22;
   const newHp = Math.min(playerMon.maxHp, playerMon.currentHp + healAmount);
@@ -409,7 +465,7 @@ export function fleeBattle(state: GameState): GameState {
       battle: {
         ...state.battle,
         phase: 'menu',
-        log: ["You can't run from a Gym Leader battle!"],
+        log: ["You can't run from an Arena Champion battle!"],
       },
     };
   }
@@ -431,6 +487,7 @@ export function finishBattle(state: GameState): GameState {
       playerPos: { x: 7, y: 5 },
       playerDir: 'up',
       party: state.party.map(healMonster),
+      box: state.box.map(healMonster),
       battle: null,
       activeDialogue: 'You hurried back to Sunleaf Town and healed your party!',
     };

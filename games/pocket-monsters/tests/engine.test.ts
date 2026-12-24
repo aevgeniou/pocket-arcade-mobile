@@ -14,6 +14,8 @@ import {
   isWalkable,
   movePlayer,
   interactAhead,
+  migrateSave,
+  takeFromBox,
 } from '../src/core/map.ts';
 import {
   calculateDamage,
@@ -68,7 +70,7 @@ describe('Monster Dex, Evolutions & Type Effectiveness', () => {
   });
 });
 
-describe('Overworld Grid Movement, Shop & Gym Leader', () => {
+describe('Overworld Grid Movement, Shop & Arena Champion', () => {
   it('isWalkable blocks trees, water, buildings, and out-of-bounds', () => {
     assert.equal(isWalkable(DEFAULT_MAP, { x: -1, y: 0 }), false);
     assert.equal(isWalkable(DEFAULT_MAP, { x: 0, y: 0 }), false);
@@ -177,7 +179,7 @@ describe('Turn-Based Battle Engine & Tactical Moves', () => {
     assert.ok(afterTurn.battle?.log.some((l) => l.includes('drained')));
   });
 
-  it('attemptCatchMonster adds monster to party when roll succeeds and blocks catching Gym monsters', () => {
+  it('attemptCatchMonster adds monster to party when roll succeeds and blocks catching the champion monster', () => {
     const baseState = createInitialGameState();
     const weakWild = {
       ...createMonster('leafsprout', 3, 'wild-catch'),
@@ -219,5 +221,72 @@ describe('Turn-Based Battle Engine & Tactical Moves', () => {
     const afterPotion = usePotionInBattle(battleState);
     assert.equal(afterPotion.potions, baseState.potions - 1);
     assert.ok(afterPotion.party[0]!.currentHp > 5);
+  });
+});
+
+describe('Box, saves, rematches and turn order', () => {
+  const fight = (party: ReturnType<typeof createMonster>[], foe: ReturnType<typeof createMonster>) => ({
+    ...createInitialGameState(),
+    party,
+    mode: 'battle' as const,
+    battle: { wildMonster: foe, activePartyIndex: 0, phase: 'menu' as const, log: [], turnCount: 1 },
+  });
+  const six = () => Array.from({ length: 6 }, (_, i) => createMonster('pebblet', 5, `p${i}`));
+
+  it('keeps a seventh catch in the Box and swaps it into the party', () => {
+    const wild = { ...createMonster('voltmouse', 4, 'w'), currentHp: 1 };
+    const caught = attemptCatchMonster(fight(six(), wild), () => 0.01);
+    assert.equal(caught.party.length, 6);
+    assert.equal(caught.box[0]?.name, 'Voltmouse');
+
+    const swapped = takeFromBox({ ...caught, mode: 'overworld', battle: null }, 0, 2);
+    assert.equal(swapped.party[2]?.name, 'Voltmouse');
+    assert.equal(swapped.box[0]?.uid, 'p2');
+    assert.equal(swapped.party.length + swapped.box.length, 7);
+  });
+
+  it('opens an old save, renaming its evolved Voltmouse', () => {
+    const old = JSON.parse(JSON.stringify(createInitialGameState()));
+    delete old.box;
+    old.party[0] = { ...createMonster('stormtail', 9, 'mine'), speciesId: 'raijolt', name: 'Raijolt' };
+    const now = migrateSave(old);
+    assert.deepEqual(now.box, []);
+    assert.equal(now.party[0]?.name, 'Stormtail');
+    assert.equal(now.party[0]?.speciesId, 'stormtail');
+    assert.equal(now.party[0]?.level, 9);
+  });
+
+  it('a big win can give several levels', () => {
+    const { monster } = awardXp(createMonster('aquafin', 5, 'x'), 5 * 25 + 6 * 25 + 10);
+    assert.equal(monster.level, 7);
+    assert.equal(monster.speciesId, 'hydroray');
+    assert.equal(monster.xp, 10);
+  });
+
+  it('the faster monster moves first, unless the other uses a quick move', () => {
+    const slow = { ...createMonster('pebblet', 5, 'slow'), moves: [MOVES.tackle!, MOVES.quick_strike!] };
+    const fast = { ...createMonster('voltmouse', 5, 'fast'), moves: [MOVES.tackle!] };
+    const first = (i: number) => executePlayerMove(fight([slow], fast), i, () => 0.5).battle!.log[0]!;
+    assert.match(first(0), /^Wild Voltmouse/);
+    assert.match(first(1), /^Pebblet/);
+  });
+
+  it('strong moves can miss, and a potion is not wasted at full health', () => {
+    const mon = { ...createMonster('embercub', 5, 'm'), moves: [MOVES.inferno_blast!] };
+    const state = fight([mon], createMonster('pebblet', 3, 'w'));
+    const missed = executePlayerMove(state, 0, () => 0.95);
+    assert.ok(missed.battle!.log.some((l) => l.includes('missed')));
+    assert.equal(missed.battle!.wildMonster.currentHp, state.battle.wildMonster.currentHp);
+    assert.equal(usePotionInBattle(state).potions, state.potions);
+  });
+
+  it('rematches get harder but stay within reach', () => {
+    const at = (badges: number) =>
+      interactAhead(
+        { ...createInitialGameState(), badges, playerPos: { x: 4, y: 4 }, playerDir: 'up' },
+        DEFAULT_MAP
+      ).battle!.wildMonster.level;
+    assert.equal(at(0), 7);
+    assert.equal(at(9), 8); // best monster is Lv.5
   });
 });
