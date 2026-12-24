@@ -273,7 +273,7 @@ export function attemptCatchMonster(
       battle: {
         ...state.battle,
         phase: 'menu',
-        log: ['No Monster Balls left! Visit the Poké Mart!'],
+        log: ['No Monster Balls left! Visit the Monster Mart!'],
       },
     };
   }

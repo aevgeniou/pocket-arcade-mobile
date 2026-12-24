@@ -384,7 +384,7 @@ const DEFAULT_MAP = {
     {
       x: 8,
       y: 5,
-      text: 'SUNLEAF TOWN: Pink Pad = Free Heal | Blue Pad (East) = Poké Mart | Gym Leader Blaze (West)!',
+      text: 'SUNLEAF TOWN: Pink Pad = Free Heal | Blue Pad (East) = Monster Mart | Gym Leader Blaze (West)!',
     },
     {
       x: 3,
@@ -490,7 +490,7 @@ function movePlayer(state, map, dir, rng = Math.random) {
       playerPos: targetPos,
       playerDir: dir,
       stepCount: nextStepCount,
-      activeDialogue: 'Welcome to Sunleaf Poké Mart! Stock up with your Gold ($).',
+      activeDialogue: 'Welcome to Sunleaf Monster Mart! Stock up with your Gold ($).',
     };
   }
 
@@ -591,7 +591,7 @@ function interactAhead(state, map) {
     return {
       ...state,
       mode: 'shop',
-      activeDialogue: 'Welcome to Sunleaf Poké Mart!',
+      activeDialogue: 'Welcome to Sunleaf Monster Mart!',
     };
   }
 
@@ -879,7 +879,7 @@ function attemptCatchMonster(state, rng = Math.random) {
       battle: {
         ...state.battle,
         phase: 'menu',
-        log: ['No Monster Balls left! Visit the Poké Mart!'],
+        log: ['No Monster Balls left! Visit the Monster Mart!'],
       },
     };
   }
@@ -1550,7 +1550,7 @@ class PocketMonstersApp {
       shopBox.className = 'battle-controls';
       shopBox.innerHTML = `
         <div style="font-size:12px;margin-bottom:6px;color:#fde047;">
-          ${this.state.activeDialogue ?? 'Poké Mart'} (Gold: $${this.state.gold})
+          ${this.state.activeDialogue ?? 'Monster Mart'} (Gold: $${this.state.gold})
         </div>
         <div class="battle-grid">
           <button class="action-btn ball" id="buy-ball-btn">Buy Ball ($50)</button>

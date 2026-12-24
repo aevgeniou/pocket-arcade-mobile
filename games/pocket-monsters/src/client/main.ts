@@ -186,7 +186,7 @@ class PocketMonstersApp {
       shopBox.className = 'battle-controls';
       shopBox.innerHTML = `
         <div style="font-size:12px;margin-bottom:6px;color:#fde047;">
-          ${this.state.activeDialogue ?? 'Poké Mart'} (Gold: $${this.state.gold})
+          ${this.state.activeDialogue ?? 'Monster Mart'} (Gold: $${this.state.gold})
         </div>
         <div class="battle-grid">
           <button class="action-btn ball" id="buy-ball-btn">Buy Ball ($50)</button>
