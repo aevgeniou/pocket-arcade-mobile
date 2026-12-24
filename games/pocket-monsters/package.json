@@ -1,7 +1,7 @@
 {
   "name": "pocket-monsters-mobile",
   "version": "0.1.0",
-  "description": "2D Mobile-First Pokemon Clone PWA (TypeScript + HTML5 Canvas)",
+  "description": "2D Mobile-First Monster-Catching RPG PWA (TypeScript + HTML5 Canvas)",
   "type": "module",
   "scripts": {
     "dev": "node ./serve.ts",

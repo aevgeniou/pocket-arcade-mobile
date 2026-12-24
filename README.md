@@ -5,7 +5,7 @@ A unified **2D Mobile Handheld PWA Game Engine & Arcade Monorepo** built with st
 ## Included Games
 
 ### 1. ⚡ Pocket Monsters Mobile (`games/pocket-monsters/`)
-* **Overworld Exploration:** 16×16 Sunleaf Town & Route 1 tilemap with smooth grid interpolation, buildings, water, signs, Healing Pad, and Poké Mart.
+* **Overworld Exploration:** 16×16 Sunleaf Town & Route 1 tilemap with smooth grid interpolation, buildings, water, signs, Healing Pad, and Monster Mart.
 * **Turn-Based 1v1 Battles:** STAB & Elemental Type Effectiveness (`Fire`, `Water`, `Grass`, `Electric`, `Normal`), status conditions (`Burn`, `Poison`, `Paralyze`), HP-draining moves (`Mega Drain`), and Monster Ball capture math.
 * **Evolutions & Bosses:** Starters evolve at Level 7 (*Embercub → Pyroclaw*, *Aquafin → Hydroray*, *Leafsprout → Floravine*, *Voltmouse → Raijolt*). Challenge **Gym Leader Blaze** for the Flame Badge!
 

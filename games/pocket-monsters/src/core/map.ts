@@ -46,7 +46,7 @@ export const DEFAULT_MAP: WorldMap = {
     {
       x: 8,
       y: 5,
-      text: 'SUNLEAF TOWN: Pink Pad = Free Heal | Blue Pad (East) = Poké Mart | Gym Leader Blaze (West)!',
+      text: 'SUNLEAF TOWN: Pink Pad = Free Heal | Blue Pad (East) = Monster Mart | Gym Leader Blaze (West)!',
     },
     {
       x: 3,
@@ -151,7 +151,7 @@ export function movePlayer(
     };
   }
 
-  // Check Poké Mart Pad
+  // Check Monster Mart Pad
   if (tile === 'mart_pad') {
     return {
       ...state,
@@ -159,7 +159,7 @@ export function movePlayer(
       playerPos: targetPos,
       playerDir: dir,
       stepCount: nextStepCount,
-      activeDialogue: 'Welcome to Sunleaf Poké Mart! Stock up with your Gold ($).',
+      activeDialogue: 'Welcome to Sunleaf Monster Mart! Stock up with your Gold ($).',
     };
   }
 
@@ -261,7 +261,7 @@ export function interactAhead(state: GameState, map: WorldMap): GameState {
     return {
       ...state,
       mode: 'shop',
-      activeDialogue: 'Welcome to Sunleaf Poké Mart!',
+      activeDialogue: 'Welcome to Sunleaf Monster Mart!',
     };
   }
 
